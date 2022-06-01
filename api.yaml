@@ -17,9 +17,6 @@ tags:
   - name: player
     description: Operations about Player.
 servers:
-  # Added by API Auto Mocking Plugin
-  - description: SwaggerHub API Auto Mocking
-    url: https://virtserver.swaggerhub.com/signmotion/path_cell_server/1.0.0
   - description: API for testing.
     url: https://localhost/api/1.0.0
 paths:
@@ -206,11 +203,30 @@ components:
         - nick
       properties:
         id:
-          type: string
-          format: uuid
+          $ref: '#/components/schemas/PlayerId'
         nick:
-          type: string
-          minLength: 5
+          $ref: '#/components/schemas/PlayerNick'
+
+    Id:
+      type: string
+      format: uuid
+
+    Nick:
+      type: string
+      minLength: 2
+
+    PlayerId:
+      $ref: '#/components/schemas/Id'
+
+    PlayerNick:
+      $ref: '#/components/schemas/Nick'
+
+    WorldId:
+      $ref: '#/components/schemas/Id'
+
+    WorldNick:
+      $ref: '#/components/schemas/Nick'
+
     LayerWithLegend:
       type: object
       required:
@@ -221,6 +237,7 @@ components:
           $ref: '#/components/schemas/Layer'
         legend:
           $ref: '#/components/schemas/Legend'
+
     Layer:
       type: object
       required:
@@ -238,27 +255,36 @@ components:
           format: int32
           minimum: 1
         typeLayer:
-          type: string
-          enum:
-            - place
-            - ceil
-            - player
-            - beast
-            - plant
-            - center
-            - floor
-            - temperature
+          $ref: '#/components/schemas/TypeLayer'
         area:
-          type: array
-          items:
-            $ref: '#/components/schemas/Color'
+          $ref: '#/components/schemas/Area'
+
+    Area:
+      type: array
+      items:
+        $ref: '#/components/schemas/Color'
+
+    TypeLayer:
+      type: string
+      enum:
+        - place
+        - ceil
+        - player
+        - beast
+        - plant
+        - center
+        - floor
+        - temperature
+
     Color:
       type: integer
       format: int32
+
     Legend:
       type: array
       items:
         $ref: '#/components/schemas/PointContent'
+
     PointContent:
       type: object
       required:
@@ -268,5 +294,4 @@ components:
         color:
           $ref: '#/components/schemas/Color'
         nick:
-          type: string
-          minLength: 2
+          $ref: '#/components/schemas/Nick'
