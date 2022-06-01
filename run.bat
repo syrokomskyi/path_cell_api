@@ -10,11 +10,19 @@ generate ^
 -additional-properties=pubName=path_cell_api ^
 -o api
 
-dart format . &&^
-cd api &&^
-flutter pub get &&^
-flutter pub run build_runner build &&^
-cd ..
+dart format . &^
+cd api &^
+flutter pub get &^
+flutter pub run build_runner build &^
+cd .. &^
+echo Spreading `api` folder to `path_cell_server\api`... &^
+rmdir /S /Q "..\path_cell_server\api" &^
+xcopy /E /I "api\lib" "..\path_cell_server\api\lib" &^
+copy "api\pubspec.*" "..\path_cell_server\api\" &^
+echo Spreading `api` folder to `path_cell\api`... &^
+rmdir /S /Q "..\path_cell\api" &^
+xcopy /E /I "api\lib" "..\path_cell\api\lib" &^
+copy "api\pubspec.*" "..\path_cell\api\"
 
 
 @rem TODO @echo Commit and push to bitbucket repository...
