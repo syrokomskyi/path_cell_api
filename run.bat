@@ -17,5 +17,6 @@ flutter pub run build_runner build &&^
 cd ..
 
 
-@rem \thanks https://irinasouthwell-220.medium.com/accelerate-flutter-development-with-openapi-and-dart-code-generation-1f16f8329a6a
-@rem java -cp openapi-generator-cli-6.0.0.jar:openapi-dart-generator-5.13.jar cd.connect.openapi.DartV3ApiGenerator generate -i ../../api.yaml -additional-properties pubName=path_cell_api -g dart2-api -enable-post-process-file
+@rem TODO @echo Commit and push to bitbucket repository...
+@rem See https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/
+@rem git push https://signmotion:Ff5etN2P7ZBuQTAdg3b2@bitbucket.org/signmotion/path_cell_api.git
