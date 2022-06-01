@@ -163,4 +163,8 @@ fabric.properties
 !/gradle/wrapper/gradle-wrapper.jar
 
 # Conventional directory for build output.
-api/
+/api/doc/
+/api/test/
+/api/.openapi-generator-ignore
+/api/.openapi-generator/FILES
+/api/.openapi-generator/VERSION
