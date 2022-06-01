@@ -61,7 +61,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *http://localhost:8080/api/1.0.0*
+All URIs are relative to *http://localhost:8080/api/1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------

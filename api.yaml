@@ -17,8 +17,8 @@ tags:
   - name: player
     description: Operations about Player.
 servers:
-  - description: API for testing.
-    url: http://localhost:8080/api/1.0.0
+  - description: API for testing. See `path_cell_server` `Config`.
+    url: http://localhost:8080/api/1
 paths:
   '/world/{playerNick}/upload':
     post:
