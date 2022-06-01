@@ -1,0 +1,272 @@
+openapi: 3.0.1
+
+# TODO Declare the parameters.
+# https://starkovden.github.io/step5-components-object.html
+# https://oai.github.io/Documentation/specification-components.html
+# Editor https://app.swaggerhub.com/home
+info:
+  description: |
+    API for server of the project `path_cell`.
+  version: "1.0.0"
+  title: Path Cell Server
+  contact:
+    email: signmotion@gmail.com
+tags:
+  - name: world
+    description: Everything about World.
+  - name: player
+    description: Operations about Player.
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/signmotion/path_cell_server/1.0.0
+  - description: API for testing.
+    url: https://localhost/api/1.0.0
+paths:
+  '/world/{playerNick}/upload':
+    post:
+      tags:
+        - world
+      summary: Add a new World to the store.
+      description: >-
+        Format: zip.
+        All other world for this Player will destroyed.
+      operationId: uploadWorld
+      parameters:
+        - name: playerNick
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 2
+      responses:
+        '405':
+          description: Invalid input.
+      requestBody:
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+  '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
+    get:
+      tags:
+        - world
+      summary: Returns generated layers by AABB.
+      operationId: getLayers
+      parameters:
+        - name: playerNick
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: worldNick
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: minX
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+        - name: minY
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+        - name: maxX
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+        - name: maxY
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LayerWithLegend'
+        '400':
+          description: Invalid AABB supplied.
+        '404':
+          description: AABB is out of world.
+  '/player/create':
+    post:
+      tags:
+        - player
+      summary: Create Player.
+      operationId: createPlayer
+      parameters:
+        - name: nick
+          in: query
+          description: The desired Player nick.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '404':
+          description: Player not created.
+  '/player/login':
+    get:
+      tags:
+        - player
+      summary: Logs Player into the World.
+      operationId: loginPlayer
+      parameters:
+        - name: nick
+          in: query
+          description: The Player name for login.
+          required: true
+          schema:
+            type: string
+        - name: password
+          in: query
+          description: The password for login in clear text. Can be absent.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation.
+          headers:
+            X-Rate-Limit:
+              description: Calls per hour allowed by the Player.
+              schema:
+                type: integer
+                format: int32
+            X-Expires-After:
+              description: Date in UTC when token expires.
+              schema:
+                type: string
+                format: date-time
+          content:
+            application/json:
+              schema:
+                type: string
+        '400':
+          description: Invalid name/password supplied.
+  '/player/logout':
+    get:
+      tags:
+        - player
+      summary: Logs out current logged in Player session.
+      operationId: logoutPlayer
+      responses:
+        default:
+          description: Successful operation.
+  '/player/about/{nick}':
+    get:
+      tags:
+        - player
+      summary: Get Player info by login nick.
+      operationId: getPlayer
+      parameters:
+        - name: nick
+          in: path
+          description: The nick name that needs to be fetched.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '400':
+          description: Invalid nickname supplied.
+        '404':
+          description: Player not found.
+
+components:
+  schemas:
+    Player:
+      type: object
+      required:
+        - nick
+      properties:
+        id:
+          type: string
+          format: uuid
+        nick:
+          type: string
+          minLength: 5
+    LayerWithLegend:
+      type: object
+      required:
+        - layer
+        - legend
+      properties:
+        layer:
+          $ref: '#/components/schemas/Layer'
+        legend:
+          $ref: '#/components/schemas/Legend'
+    Layer:
+      type: object
+      required:
+        - width
+        - height
+        - typeLayer
+        - area
+      properties:
+        width:
+          type: integer
+          format: int32
+          minimum: 1
+        height:
+          type: integer
+          format: int32
+          minimum: 1
+        typeLayer:
+          type: string
+          enum:
+            - place
+            - ceil
+            - player
+            - beast
+            - plant
+            - center
+            - floor
+            - temperature
+        area:
+          type: array
+          items:
+            $ref: '#/components/schemas/Color'
+    Color:
+      type: integer
+      format: int32
+    Legend:
+      type: array
+      items:
+        $ref: '#/components/schemas/PointContent'
+    PointContent:
+      type: object
+      required:
+        - color
+        - nick
+      properties:
+        color:
+          $ref: '#/components/schemas/Color'
+        nick:
+          type: string
+          minLength: 2
