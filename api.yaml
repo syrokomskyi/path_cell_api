@@ -18,7 +18,7 @@ tags:
     description: Operations about Player.
 servers:
   - description: API for testing.
-    url: https://localhost/api/1.0.0
+    url: http://localhost:8080/api/1.0.0
 paths:
   '/world/{playerNick}/upload':
     post:

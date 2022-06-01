@@ -13,7 +13,7 @@ import 'package:path_cell_api/src/api/player_api.dart';
 import 'package:path_cell_api/src/api/world_api.dart';
 
 class PathCellApi {
-  static const String basePath = r'https://localhost:8080/api/1.0.0';
+  static const String basePath = r'http://localhost:8080/api/1.0.0';
 
   final Dio dio;
   final Serializers serializers;
