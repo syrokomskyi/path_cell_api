@@ -1,8 +1,5 @@
 openapi: 3.0.1
 
-# TODO Declare the parameters.
-# https://starkovden.github.io/step5-components-object.html
-# https://oai.github.io/Documentation/specification-components.html
 # Editor https://app.swaggerhub.com/home
 info:
   description: |
@@ -24,127 +21,19 @@ servers:
 
 paths:
   '/world/{playerNick}/upload':
-    post:
-      tags:
-        - world
-      summary: Add a new World to the store.
-      description: >-
-        Format: zip.
-        All other world for this Player will destroyed.
-      operationId: uploadWorld
-      parameters:
-        - $ref: 'parameters/playerNick.yaml'
-      responses:
-        '405':
-          description: Invalid input.
-      requestBody:
-        content:
-          application/octet-stream:
-            schema:
-              type: string
-              format: binary
+    $ref: 'paths/world_upload.yaml'
 
   '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
-    get:
-      tags:
-        - world
-      summary: Returns generated layers by AABB.
-      operationId: getLayers
-      parameters:
-        - $ref: 'parameters/playerNick.yaml'
-        - $ref: 'parameters/worldNick.yaml'
-        - $ref: 'parameters/minX.yaml'
-        - $ref: 'parameters/minY.yaml'
-        - $ref: 'parameters/maxX.yaml'
-        - $ref: 'parameters/maxY.yaml'
-      responses:
-        '200':
-          description: Successful operation.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: 'schemas/LayerWithLegend.yaml'
-        '400':
-          description: Invalid AABB supplied.
-        '404':
-          description: AABB is out of world.
+    $ref: 'paths/world_getLayers.yaml'
 
   '/player/create/{playerNick}':
-    post:
-      tags:
-        - player
-      summary: Create Player.
-      operationId: createPlayer
-      parameters:
-        - $ref: 'parameters/playerNick.yaml'
-      responses:
-        '200':
-          description: Successful created.
-          content:
-            application/json:
-              schema:
-                $ref: 'schemas/Player.yaml'
-        '404':
-          description: Player not created.
+    $ref: 'paths/player_create.yaml'
 
   '/player/login':
-    get:
-      tags:
-        - player
-      summary: Logs Player into the World.
-      operationId: loginPlayer
-      parameters:
-        - $ref: 'parameters/playerNick.yaml'
-        - $ref: 'parameters/password.yaml'
-      responses:
-        '200':
-          description: Successful operation.
-          headers:
-            X-Rate-Limit:
-              description: Calls per hour allowed by the Player.
-              schema:
-                type: integer
-                format: int32
-            X-Expires-After:
-              description: Date in UTC when token expires.
-              schema:
-                type: string
-                format: date-time
-          content:
-            application/json:
-              schema:
-                type: string
-        '400':
-          description: Invalid name/password supplied.
+    $ref: 'paths/player_login.yaml'
 
   '/player/logout':
-    get:
-      tags:
-        - player
-      summary: Logs out current logged in Player session.
-      operationId: logoutPlayer
-      responses:
-        default:
-          description: Successful operation.
+    $ref: 'paths/player_logout.yaml'
 
   '/player/about/{playerNick}':
-    get:
-      tags:
-        - player
-      summary: Get Player info by login nick.
-      operationId: getPlayer
-      parameters:
-        - $ref: 'parameters/playerNick.yaml'
-      responses:
-        '200':
-          description: Successful operation.
-          content:
-            application/json:
-              schema:
-                $ref: 'schemas/Player.yaml'
-        '400':
-          description: Invalid nickname supplied.
-        '404':
-          description: Player not found.
+    $ref: 'paths/player_about_playerNick.yaml'

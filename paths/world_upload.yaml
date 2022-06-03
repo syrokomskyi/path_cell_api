@@ -1,0 +1,19 @@
+post:
+  tags:
+    - world
+  summary: Add a new World to the store.
+  description: >-
+    Format: zip.
+    All other world for this Player will destroyed.
+  operationId: uploadWorld
+  parameters:
+    - $ref: '../parameters/playerNick.yaml'
+  responses:
+    '405':
+      description: Invalid input.
+  requestBody:
+    content:
+      application/octet-stream:
+        schema:
+          type: string
+          format: binary

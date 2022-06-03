@@ -1,0 +1,16 @@
+post:
+  tags:
+    - player
+  summary: Create Player.
+  operationId: createPlayer
+  parameters:
+    - $ref: '../parameters/playerNick.yaml'
+  responses:
+    '200':
+      description: Successful created.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Player.yaml'
+    '404':
+      description: Player not created.

@@ -1,0 +1,25 @@
+get:
+  tags:
+    - world
+  summary: Returns generated layers by AABB.
+  operationId: getLayers
+  parameters:
+    - $ref: '../parameters/playerNick.yaml'
+    - $ref: '../parameters/worldNick.yaml'
+    - $ref: '../parameters/minX.yaml'
+    - $ref: '../parameters/minY.yaml'
+    - $ref: '../parameters/maxX.yaml'
+    - $ref: '../parameters/maxY.yaml'
+  responses:
+    '200':
+      description: Successful operation.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../schemas/LayerWithLegend.yaml'
+    '400':
+      description: Invalid AABB supplied.
+    '404':
+      description: AABB is out of world.

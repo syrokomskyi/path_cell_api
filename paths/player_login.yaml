@@ -1,0 +1,28 @@
+get:
+  tags:
+    - player
+  summary: Logs Player into the World.
+  operationId: loginPlayer
+  parameters:
+    - $ref: '../parameters/playerNick.yaml'
+    - $ref: '../parameters/password.yaml'
+  responses:
+    '200':
+      description: Successful operation.
+      headers:
+        X-Rate-Limit:
+          description: Calls per hour allowed by the Player.
+          schema:
+            type: integer
+            format: int32
+        X-Expires-After:
+          description: Date in UTC when token expires.
+          schema:
+            type: string
+            format: date-time
+      content:
+        application/json:
+          schema:
+            type: string
+    '400':
+      description: Invalid name/password supplied.

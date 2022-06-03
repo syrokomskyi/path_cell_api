@@ -1,0 +1,18 @@
+get:
+  tags:
+    - player
+  summary: Get Player info by login nick.
+  operationId: getPlayer
+  parameters:
+    - $ref: '../parameters/playerNick.yaml'
+  responses:
+    '200':
+      description: Successful operation.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Player.yaml'
+    '400':
+      description: Invalid nickname supplied.
+    '404':
+      description: Player not found.

@@ -1,0 +1,8 @@
+get:
+  tags:
+    - player
+  summary: Logs out current logged in Player session.
+  operationId: logoutPlayer
+  responses:
+    default:
+      description: Successful operation.
