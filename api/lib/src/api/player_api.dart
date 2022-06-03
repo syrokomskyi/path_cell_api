@@ -7,7 +7,6 @@ import 'dart:async';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:path_cell_api/src/api_util.dart';
 import 'package:path_cell_api/src/model/player.dart';
 
 class PlayerApi {
@@ -21,7 +20,7 @@ class PlayerApi {
   ///
   ///
   /// Parameters:
-  /// * [nick] - The desired Player nick.
+  /// * [playerNick]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -32,7 +31,7 @@ class PlayerApi {
   /// Returns a [Future] containing a [Response] with a [Player] as data
   /// Throws [DioError] if API call or serialization fails
   Future<Response<Player>> createPlayer({
-    required String nick,
+    required String playerNick,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -40,7 +39,8 @@ class PlayerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/player/create';
+    final _path = r'/player/create/{playerNick}'
+        .replaceAll('{' r'playerNick' '}', playerNick.toString());
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
@@ -53,14 +53,9 @@ class PlayerApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{
-      r'nick': encodeQueryParameter(_serializers, nick, const FullType(String)),
-    };
-
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
-      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -99,7 +94,7 @@ class PlayerApi {
   ///
   ///
   /// Parameters:
-  /// * [nick] - The nick name that needs to be fetched.
+  /// * [playerNick]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -110,7 +105,7 @@ class PlayerApi {
   /// Returns a [Future] containing a [Response] with a [Player] as data
   /// Throws [DioError] if API call or serialization fails
   Future<Response<Player>> getPlayer({
-    required String nick,
+    required String playerNick,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -118,8 +113,8 @@ class PlayerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path =
-        r'/player/about/{nick}'.replaceAll('{' r'nick' '}', nick.toString());
+    final _path = r'/player/about/{playerNick}'
+        .replaceAll('{' r'playerNick' '}', playerNick.toString());
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -173,7 +168,7 @@ class PlayerApi {
   ///
   ///
   /// Parameters:
-  /// * [nick] - The Player name for login.
+  /// * [playerNick]
   /// * [password] - The password for login in clear text. Can be absent.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -185,8 +180,8 @@ class PlayerApi {
   /// Returns a [Future] containing a [Response] with a [String] as data
   /// Throws [DioError] if API call or serialization fails
   Future<Response<String>> loginPlayer({
-    required String nick,
-    String? password,
+    required String playerNick,
+    required String password,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -194,7 +189,9 @@ class PlayerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/player/login';
+    final _path = r'/player/login'
+        .replaceAll('{' r'playerNick' '}', playerNick.toString())
+        .replaceAll('{' r'password' '}', password.toString());
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -207,17 +204,9 @@ class PlayerApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{
-      r'nick': encodeQueryParameter(_serializers, nick, const FullType(String)),
-      if (password != null)
-        r'password': encodeQueryParameter(
-            _serializers, password, const FullType(String)),
-    };
-
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
-      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

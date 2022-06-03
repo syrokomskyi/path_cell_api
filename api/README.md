@@ -48,10 +48,10 @@ import 'package:path_cell_api/path_cell_api.dart';
 
 
 final api = PathCellApi().getPlayerApi();
-final String nick = nick_example; // String | The desired Player nick.
+final String playerNick = playerNick_example; // String | 
 
 try {
-    final response = await api.createPlayer(nick);
+    final response = await api.createPlayer(playerNick);
     print(response);
 } catch on DioError (e) {
     print("Exception when calling PlayerApi->createPlayer: $e\n");
@@ -65,8 +65,8 @@ All URIs are relative to *http://localhost:8080/api/1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-[*PlayerApi*](doc\PlayerApi.md) | [**createPlayer**](doc\PlayerApi.md#createplayer) | **POST** /player/create | Create Player.
-[*PlayerApi*](doc\PlayerApi.md) | [**getPlayer**](doc\PlayerApi.md#getplayer) | **GET** /player/about/{nick} | Get Player info by login nick.
+[*PlayerApi*](doc\PlayerApi.md) | [**createPlayer**](doc\PlayerApi.md#createplayer) | **POST** /player/create/{playerNick} | Create Player.
+[*PlayerApi*](doc\PlayerApi.md) | [**getPlayer**](doc\PlayerApi.md#getplayer) | **GET** /player/about/{playerNick} | Get Player info by login nick.
 [*PlayerApi*](doc\PlayerApi.md) | [**loginPlayer**](doc\PlayerApi.md#loginplayer) | **GET** /player/login | Logs Player into the World.
 [*PlayerApi*](doc\PlayerApi.md) | [**logoutPlayer**](doc\PlayerApi.md#logoutplayer) | **GET** /player/logout | Logs out current logged in Player session.
 [*WorldApi*](doc\WorldApi.md) | [**getLayers**](doc\WorldApi.md#getlayers) | **GET** /world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY} | Returns generated layers by AABB.

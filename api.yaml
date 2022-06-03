@@ -11,14 +11,17 @@ info:
   title: Path Cell Server
   contact:
     email: signmotion@gmail.com
+
 tags:
   - name: world
     description: Everything about World.
   - name: player
     description: Operations about Player.
+
 servers:
   - description: API for testing. See `path_cell_server` `Config`.
     url: http://localhost:8080/api/1
+
 paths:
   '/world/{playerNick}/upload':
     post:
@@ -30,12 +33,7 @@ paths:
         All other world for this Player will destroyed.
       operationId: uploadWorld
       parameters:
-        - name: playerNick
-          in: path
-          required: true
-          schema:
-            type: string
-            minLength: 2
+        - $ref: '#/components/parameters/playerNick'
       responses:
         '405':
           description: Invalid input.
@@ -45,6 +43,7 @@ paths:
             schema:
               type: string
               format: binary
+
   '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
     get:
       tags:
@@ -52,42 +51,12 @@ paths:
       summary: Returns generated layers by AABB.
       operationId: getLayers
       parameters:
-        - name: playerNick
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: worldNick
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: minX
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: minY
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: maxX
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: maxY
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/worldNick'
+        - $ref: '#/components/parameters/minX'
+        - $ref: '#/components/parameters/minY'
+        - $ref: '#/components/parameters/maxX'
+        - $ref: '#/components/parameters/maxY'
       responses:
         '200':
           description: Successful operation.
@@ -101,19 +70,15 @@ paths:
           description: Invalid AABB supplied.
         '404':
           description: AABB is out of world.
-  '/player/create':
+
+  '/player/create/{playerNick}':
     post:
       tags:
         - player
       summary: Create Player.
       operationId: createPlayer
       parameters:
-        - name: nick
-          in: query
-          description: The desired Player nick.
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/playerNick'
       responses:
         '200':
           description: Successful created.
@@ -123,6 +88,7 @@ paths:
                 $ref: '#/components/schemas/Player'
         '404':
           description: Player not created.
+
   '/player/login':
     get:
       tags:
@@ -130,17 +96,8 @@ paths:
       summary: Logs Player into the World.
       operationId: loginPlayer
       parameters:
-        - name: nick
-          in: query
-          description: The Player name for login.
-          required: true
-          schema:
-            type: string
-        - name: password
-          in: query
-          description: The password for login in clear text. Can be absent.
-          schema:
-            type: string
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/password'
       responses:
         '200':
           description: Successful operation.
@@ -161,6 +118,7 @@ paths:
                 type: string
         '400':
           description: Invalid name/password supplied.
+
   '/player/logout':
     get:
       tags:
@@ -170,19 +128,15 @@ paths:
       responses:
         default:
           description: Successful operation.
-  '/player/about/{nick}':
+
+  '/player/about/{playerNick}':
     get:
       tags:
         - player
       summary: Get Player info by login nick.
       operationId: getPlayer
       parameters:
-        - name: nick
-          in: path
-          description: The nick name that needs to be fetched.
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/playerNick'
       responses:
         '200':
           description: Successful operation.
@@ -196,6 +150,57 @@ paths:
           description: Player not found.
 
 components:
+  parameters:
+    playerNick:
+      name: playerNick
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/PlayerNick'
+
+    worldNick:
+      name: worldNick
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/WorldNick'
+    
+    password:
+      name: password
+      description: The password for login in clear text. Can be absent.
+      in: path
+      required: true
+      schema:
+        type: string
+
+    minX:
+      name: minX
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/CoordInt'
+    
+    minY:
+      name: minY
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/CoordInt'
+
+    maxX:
+      name: maxX
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/CoordInt'
+    
+    maxY:
+      name: mazY
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/CoordInt'
+
   schemas:
     Player:
       type: object
@@ -206,6 +211,10 @@ components:
           $ref: '#/components/schemas/PlayerId'
         nick:
           $ref: '#/components/schemas/PlayerNick'
+
+    CoordInt:
+      type: integer
+      format: int32
 
     Id:
       type: string

@@ -26,7 +26,7 @@ class WorldApi {
   /// * [minX]
   /// * [minY]
   /// * [maxX]
-  /// * [maxY]
+  /// * [mazY]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -42,7 +42,7 @@ class WorldApi {
     required int minX,
     required int minY,
     required int maxX,
-    required int maxY,
+    required int mazY,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -57,7 +57,7 @@ class WorldApi {
             .replaceAll('{' r'minX' '}', minX.toString())
             .replaceAll('{' r'minY' '}', minY.toString())
             .replaceAll('{' r'maxX' '}', maxX.toString())
-            .replaceAll('{' r'maxY' '}', maxY.toString());
+            .replaceAll('{' r'mazY' '}', mazY.toString());
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
