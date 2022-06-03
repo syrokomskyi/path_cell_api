@@ -1,0 +1,5 @@
+name: minX
+in: path
+required: true
+schema:
+  $ref: 'schemas/CoordInt.yaml'

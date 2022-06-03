@@ -33,7 +33,7 @@ paths:
         All other world for this Player will destroyed.
       operationId: uploadWorld
       parameters:
-        - $ref: '#/components/parameters/playerNick'
+        - $ref: 'parameters/playerNick.yaml'
       responses:
         '405':
           description: Invalid input.
@@ -51,12 +51,12 @@ paths:
       summary: Returns generated layers by AABB.
       operationId: getLayers
       parameters:
-        - $ref: '#/components/parameters/playerNick'
-        - $ref: '#/components/parameters/worldNick'
-        - $ref: '#/components/parameters/minX'
-        - $ref: '#/components/parameters/minY'
-        - $ref: '#/components/parameters/maxX'
-        - $ref: '#/components/parameters/maxY'
+        - $ref: 'parameters/playerNick.yaml'
+        - $ref: 'parameters/worldNick.yaml'
+        - $ref: 'parameters/minX.yaml'
+        - $ref: 'parameters/minY.yaml'
+        - $ref: 'parameters/maxX.yaml'
+        - $ref: 'parameters/maxY.yaml'
       responses:
         '200':
           description: Successful operation.
@@ -78,7 +78,7 @@ paths:
       summary: Create Player.
       operationId: createPlayer
       parameters:
-        - $ref: '#/components/parameters/playerNick'
+        - $ref: 'parameters/playerNick.yaml'
       responses:
         '200':
           description: Successful created.
@@ -96,8 +96,8 @@ paths:
       summary: Logs Player into the World.
       operationId: loginPlayer
       parameters:
-        - $ref: '#/components/parameters/playerNick'
-        - $ref: '#/components/parameters/password'
+        - $ref: 'parameters/playerNick.yaml'
+        - $ref: 'parameters/password.yaml'
       responses:
         '200':
           description: Successful operation.
@@ -136,7 +136,7 @@ paths:
       summary: Get Player info by login nick.
       operationId: getPlayer
       parameters:
-        - $ref: '#/components/parameters/playerNick'
+        - $ref: 'parameters/playerNick.yaml'
       responses:
         '200':
           description: Successful operation.
@@ -148,55 +148,3 @@ paths:
           description: Invalid nickname supplied.
         '404':
           description: Player not found.
-
-components:
-  parameters:
-    playerNick:
-      name: playerNick
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/PlayerNick.yaml'
-
-    worldNick:
-      name: worldNick
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/WorldNick.yaml'
-    
-    password:
-      name: password
-      description: The password for login in clear text. Can be absent.
-      in: path
-      required: true
-      schema:
-        type: string
-
-    minX:
-      name: minX
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/CoordInt.yaml'
-    
-    minY:
-      name: minY
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/CoordInt.yaml'
-
-    maxX:
-      name: maxX
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/CoordInt.yaml'
-    
-    maxY:
-      name: mazY
-      in: path
-      required: true
-      schema:
-        $ref: 'schemas/CoordInt.yaml'
