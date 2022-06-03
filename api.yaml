@@ -29,11 +29,11 @@ paths:
   '/player/create/{playerNick}':
     $ref: 'paths/player_create.yaml'
 
-  '/player/login':
-    $ref: 'paths/player_login.yaml'
-
-  '/player/logout':
-    $ref: 'paths/player_logout.yaml'
-
   '/player/about/{playerNick}':
     $ref: 'paths/player_about_playerNick.yaml'
+
+  # TODO '/player/login':
+  #  $ref: 'paths/player_login.yaml'
+
+  # TODO '/player/logout':
+  #  $ref: 'paths/player_logout.yaml'

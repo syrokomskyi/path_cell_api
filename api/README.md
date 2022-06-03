@@ -67,18 +67,14 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 [*PlayerApi*](doc\PlayerApi.md) | [**createPlayer**](doc\PlayerApi.md#createplayer) | **POST** /player/create/{playerNick} | Create Player.
 [*PlayerApi*](doc\PlayerApi.md) | [**getPlayer**](doc\PlayerApi.md#getplayer) | **GET** /player/about/{playerNick} | Get Player info by login nick.
-[*PlayerApi*](doc\PlayerApi.md) | [**loginPlayer**](doc\PlayerApi.md#loginplayer) | **GET** /player/login | Logs Player into the World.
-[*PlayerApi*](doc\PlayerApi.md) | [**logoutPlayer**](doc\PlayerApi.md#logoutplayer) | **GET** /player/logout | Logs out current logged in Player session.
 [*WorldApi*](doc\WorldApi.md) | [**getLayers**](doc\WorldApi.md#getlayers) | **GET** /world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY} | Returns generated layers by AABB.
 [*WorldApi*](doc\WorldApi.md) | [**uploadWorld**](doc\WorldApi.md#uploadworld) | **POST** /world/{playerNick}/upload | Add a new World to the store.
 
 
 ## Documentation For Models
 
- - [Area](doc\Area.md)
  - [Layer](doc\Layer.md)
  - [LayerWithLegend](doc\LayerWithLegend.md)
- - [Legend](doc\Legend.md)
  - [Player](doc\Player.md)
  - [PointContent](doc\PointContent.md)
  - [TypeLayer](doc\TypeLayer.md)

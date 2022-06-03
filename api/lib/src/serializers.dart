@@ -12,10 +12,8 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:path_cell_api/src/date_serializer.dart';
 import 'package:path_cell_api/src/model/date.dart';
 
-import 'package:path_cell_api/src/model/area.dart';
 import 'package:path_cell_api/src/model/layer.dart';
 import 'package:path_cell_api/src/model/layer_with_legend.dart';
-import 'package:path_cell_api/src/model/legend.dart';
 import 'package:path_cell_api/src/model/player.dart';
 import 'package:path_cell_api/src/model/point_content.dart';
 import 'package:path_cell_api/src/model/type_layer.dart';
@@ -23,10 +21,8 @@ import 'package:path_cell_api/src/model/type_layer.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
-  Area,
   Layer,
   LayerWithLegend,
-  Legend,
   Player,
   PointContent,
   TypeLayer,
