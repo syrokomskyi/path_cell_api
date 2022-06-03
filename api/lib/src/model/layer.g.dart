@@ -14,7 +14,7 @@ class _$Layer extends Layer {
   @override
   final TypeLayer typeLayer;
   @override
-  final BuiltList<int> area;
+  final Area area;
 
   factory _$Layer([void Function(LayerBuilder)? updates]) =>
       (new LayerBuilder()..update(updates))._build();
@@ -81,9 +81,9 @@ class LayerBuilder implements Builder<Layer, LayerBuilder> {
   TypeLayer? get typeLayer => _$this._typeLayer;
   set typeLayer(TypeLayer? typeLayer) => _$this._typeLayer = typeLayer;
 
-  ListBuilder<int>? _area;
-  ListBuilder<int> get area => _$this._area ??= new ListBuilder<int>();
-  set area(ListBuilder<int>? area) => _$this._area = area;
+  AreaBuilder? _area;
+  AreaBuilder get area => _$this._area ??= new AreaBuilder();
+  set area(AreaBuilder? area) => _$this._area = area;
 
   LayerBuilder() {
     Layer._defaults(this);

@@ -1,0 +1,10 @@
+type: string
+enum:
+  - place
+  - ceil
+  - player
+  - beast
+  - plant
+  - center
+  - floor
+  - temperature

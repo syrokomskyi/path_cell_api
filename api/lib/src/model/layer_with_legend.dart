@@ -3,8 +3,7 @@
 //
 
 import 'package:path_cell_api/src/model/layer.dart';
-import 'package:path_cell_api/src/model/point_content.dart';
-import 'package:built_collection/built_collection.dart';
+import 'package:path_cell_api/src/model/legend.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -21,7 +20,7 @@ abstract class LayerWithLegend
   Layer get layer;
 
   @BuiltValueField(wireName: r'legend')
-  BuiltList<PointContent> get legend;
+  Legend get legend;
 
   LayerWithLegend._();
 
@@ -55,7 +54,7 @@ class _$LayerWithLegendSerializer
     result
       ..add(r'legend')
       ..add(serializers.serialize(object.legend,
-          specifiedType: const FullType(BuiltList, [FullType(PointContent)])));
+          specifiedType: const FullType(Legend)));
     return result;
   }
 
@@ -79,10 +78,8 @@ class _$LayerWithLegendSerializer
           break;
         case r'legend':
           final valueDes = serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, [FullType(PointContent)]))
-              as BuiltList<PointContent>;
-          result.legend.replace(valueDes);
+              specifiedType: const FullType(Legend)) as Legend;
+          result.legend = valueDes;
           break;
       }
     }

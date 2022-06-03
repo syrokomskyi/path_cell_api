@@ -7,7 +7,7 @@ generate ^
 --enable-post-process-file ^
 -g dart-dio ^
 -c api_config.yaml ^
--additional-properties=pubName=path_cell_api ^
+--additional-properties=pubName=path_cell_api,generateAliasAsModel=true ^
 -o api
 
 dart format . &^

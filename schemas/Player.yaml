@@ -1,0 +1,8 @@
+type: object
+required:
+  - nick
+properties:
+  id:
+    $ref: 'PlayerId.yaml'
+  nick:
+    $ref: 'PlayerNick.yaml'

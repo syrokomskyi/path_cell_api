@@ -1,0 +1,9 @@
+type: object
+required:
+  - color
+  - nick
+properties:
+  color:
+    $ref: 'Color.yaml'
+  nick:
+    $ref: 'Nick.yaml'

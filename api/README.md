@@ -75,8 +75,10 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [Area](doc\Area.md)
  - [Layer](doc\Layer.md)
  - [LayerWithLegend](doc\LayerWithLegend.md)
+ - [Legend](doc\Legend.md)
  - [Player](doc\Player.md)
  - [PointContent](doc\PointContent.md)
  - [TypeLayer](doc\TypeLayer.md)

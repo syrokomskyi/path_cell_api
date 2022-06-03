@@ -1,0 +1,19 @@
+type: object
+required:
+  - width
+  - height
+  - typeLayer
+  - area
+properties:
+  width:
+    type: integer
+    format: int32
+    minimum: 1
+  height:
+    type: integer
+    format: int32
+    minimum: 1
+  typeLayer:
+    $ref: 'TypeLayer.yaml'
+  area:
+    $ref: 'Area.yaml'

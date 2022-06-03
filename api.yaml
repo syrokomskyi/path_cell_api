@@ -65,7 +65,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/LayerWithLegend'
+                  $ref: 'schemas/LayerWithLegend.yaml'
         '400':
           description: Invalid AABB supplied.
         '404':
@@ -85,7 +85,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Player'
+                $ref: 'schemas/Player.yaml'
         '404':
           description: Player not created.
 
@@ -143,7 +143,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Player'
+                $ref: 'schemas/Player.yaml'
         '400':
           description: Invalid nickname supplied.
         '404':
@@ -156,14 +156,14 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/PlayerNick'
+        $ref: 'schemas/PlayerNick.yaml'
 
     worldNick:
       name: worldNick
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/WorldNick'
+        $ref: 'schemas/WorldNick.yaml'
     
     password:
       name: password
@@ -178,129 +178,25 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/CoordInt'
+        $ref: 'schemas/CoordInt.yaml'
     
     minY:
       name: minY
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/CoordInt'
+        $ref: 'schemas/CoordInt.yaml'
 
     maxX:
       name: maxX
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/CoordInt'
+        $ref: 'schemas/CoordInt.yaml'
     
     maxY:
       name: mazY
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/CoordInt'
-
-  schemas:
-    Player:
-      type: object
-      required:
-        - nick
-      properties:
-        id:
-          $ref: '#/components/schemas/PlayerId'
-        nick:
-          $ref: '#/components/schemas/PlayerNick'
-
-    CoordInt:
-      type: integer
-      format: int32
-
-    Id:
-      type: string
-      format: uuid
-
-    Nick:
-      type: string
-      minLength: 2
-
-    PlayerId:
-      $ref: '#/components/schemas/Id'
-
-    PlayerNick:
-      $ref: '#/components/schemas/Nick'
-
-    WorldId:
-      $ref: '#/components/schemas/Id'
-
-    WorldNick:
-      $ref: '#/components/schemas/Nick'
-
-    LayerWithLegend:
-      type: object
-      required:
-        - layer
-        - legend
-      properties:
-        layer:
-          $ref: '#/components/schemas/Layer'
-        legend:
-          $ref: '#/components/schemas/Legend'
-
-    Layer:
-      type: object
-      required:
-        - width
-        - height
-        - typeLayer
-        - area
-      properties:
-        width:
-          type: integer
-          format: int32
-          minimum: 1
-        height:
-          type: integer
-          format: int32
-          minimum: 1
-        typeLayer:
-          $ref: '#/components/schemas/TypeLayer'
-        area:
-          $ref: '#/components/schemas/Area'
-
-    Area:
-      type: array
-      items:
-        $ref: '#/components/schemas/Color'
-
-    TypeLayer:
-      type: string
-      enum:
-        - place
-        - ceil
-        - player
-        - beast
-        - plant
-        - center
-        - floor
-        - temperature
-
-    Color:
-      type: integer
-      format: int32
-
-    Legend:
-      type: array
-      items:
-        $ref: '#/components/schemas/PointContent'
-
-    PointContent:
-      type: object
-      required:
-        - color
-        - nick
-      properties:
-        color:
-          $ref: '#/components/schemas/Color'
-        nick:
-          $ref: '#/components/schemas/Nick'
+        $ref: 'schemas/CoordInt.yaml'

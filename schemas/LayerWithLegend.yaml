@@ -1,0 +1,9 @@
+type: object
+required:
+  - layer
+  - legend
+properties:
+  layer:
+    $ref: 'Layer.yaml'
+  legend:
+    $ref: 'Legend.yaml'

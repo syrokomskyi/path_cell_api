@@ -10,7 +10,7 @@ class _$LayerWithLegend extends LayerWithLegend {
   @override
   final Layer layer;
   @override
-  final BuiltList<PointContent> legend;
+  final Legend legend;
 
   factory _$LayerWithLegend([void Function(LayerWithLegendBuilder)? updates]) =>
       (new LayerWithLegendBuilder()..update(updates))._build();
@@ -58,10 +58,9 @@ class LayerWithLegendBuilder
   LayerBuilder get layer => _$this._layer ??= new LayerBuilder();
   set layer(LayerBuilder? layer) => _$this._layer = layer;
 
-  ListBuilder<PointContent>? _legend;
-  ListBuilder<PointContent> get legend =>
-      _$this._legend ??= new ListBuilder<PointContent>();
-  set legend(ListBuilder<PointContent>? legend) => _$this._legend = legend;
+  LegendBuilder? _legend;
+  LegendBuilder get legend => _$this._legend ??= new LegendBuilder();
+  set legend(LegendBuilder? legend) => _$this._legend = legend;
 
   LayerWithLegendBuilder() {
     LayerWithLegend._defaults(this);

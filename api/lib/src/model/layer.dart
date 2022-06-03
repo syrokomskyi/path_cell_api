@@ -2,7 +2,7 @@
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
 
-import 'package:built_collection/built_collection.dart';
+import 'package:path_cell_api/src/model/area.dart';
 import 'package:path_cell_api/src/model/type_layer.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -28,7 +28,7 @@ abstract class Layer implements Built<Layer, LayerBuilder> {
   // enum typeLayerEnum {  place,  ceil,  player,  beast,  plant,  center,  floor,  temperature,  };
 
   @BuiltValueField(wireName: r'area')
-  BuiltList<int> get area;
+  Area get area;
 
   Layer._();
 
@@ -67,7 +67,7 @@ class _$LayerSerializer implements StructuredSerializer<Layer> {
     result
       ..add(r'area')
       ..add(serializers.serialize(object.area,
-          specifiedType: const FullType(BuiltList, [FullType(int)])));
+          specifiedType: const FullType(Area)));
     return result;
   }
 
@@ -100,9 +100,8 @@ class _$LayerSerializer implements StructuredSerializer<Layer> {
           break;
         case r'area':
           final valueDes = serializers.deserialize(value,
-                  specifiedType: const FullType(BuiltList, [FullType(int)]))
-              as BuiltList<int>;
-          result.area.replace(valueDes);
+              specifiedType: const FullType(Area)) as Area;
+          result.area = valueDes;
           break;
       }
     }
