@@ -4,18 +4,17 @@
 
 import 'dart:async';
 
-import 'package:built_value/serializer.dart';
+// ignore: unused_import
+import 'dart:convert';
+import 'package:path_cell_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:built_collection/built_collection.dart';
 import 'package:path_cell_api/src/model/layer_with_legend.dart';
 
 class WorldApi {
   final Dio _dio;
 
-  final Serializers _serializers;
-
-  const WorldApi(this._dio, this._serializers);
+  const WorldApi(this._dio);
 
   /// Returns generated layers by AABB.
   ///
@@ -34,9 +33,9 @@ class WorldApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<LayerWithLegend>] as data
+  /// Returns a [Future] containing a [Response] with a [List<LayerWithLegend>] as data
   /// Throws [DioError] if API call or serialization fails
-  Future<Response<BuiltList<LayerWithLegend>>> getLayers({
+  Future<Response<List<LayerWithLegend>>> getLayers({
     required String playerNick,
     required String worldNick,
     required int minX,
@@ -78,14 +77,12 @@ class WorldApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<LayerWithLegend> _responseData;
+    List<LayerWithLegend> _responseData;
 
     try {
-      const _responseType = FullType(BuiltList, [FullType(LayerWithLegend)]);
-      _responseData = _serializers.deserialize(
-        _response.data!,
-        specifiedType: _responseType,
-      ) as BuiltList<LayerWithLegend>;
+      _responseData = deserialize<List<LayerWithLegend>, LayerWithLegend>(
+          _response.data!, 'List<LayerWithLegend>',
+          growable: true);
     } catch (error, stackTrace) {
       throw DioError(
         requestOptions: _response.requestOptions,
@@ -95,7 +92,7 @@ class WorldApi {
       )..stackTrace = stackTrace;
     }
 
-    return Response<BuiltList<LayerWithLegend>>(
+    return Response<List<LayerWithLegend>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -150,7 +147,7 @@ class WorldApi {
     dynamic _bodyData;
 
     try {
-      _bodyData = body?.finalize();
+      _bodyData = jsonEncode(body);
     } catch (error, stackTrace) {
       throw DioError(
         requestOptions: _options.compose(

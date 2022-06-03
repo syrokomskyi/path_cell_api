@@ -1,8 +1,8 @@
 post:
   tags:
     - player
-  summary: Create Player.
-  operationId: createPlayer
+  summary: Create Player with defined nick.
+  operationId: create
   parameters:
     - $ref: '../parameters/playerNick.yaml'
   responses:

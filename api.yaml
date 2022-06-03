@@ -26,11 +26,11 @@ paths:
   '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
     $ref: 'paths/world_getLayers.yaml'
 
-  '/player/create/{playerNick}':
-    $ref: 'paths/player_create.yaml'
-
   '/player/about/{playerNick}':
     $ref: 'paths/player_about_playerNick.yaml'
+
+  '/player/create/{playerNick}':
+    $ref: 'paths/player_create.yaml'
 
   # TODO '/player/login':
   #  $ref: 'paths/player_login.yaml'

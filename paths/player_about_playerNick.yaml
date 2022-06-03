@@ -1,8 +1,8 @@
 get:
   tags:
     - player
-  summary: Get Player info by login nick.
-  operationId: getPlayer
+  summary: Get Player info by nick.
+  operationId: about
   parameters:
     - $ref: '../parameters/playerNick.yaml'
   responses:

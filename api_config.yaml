@@ -1,6 +1,10 @@
 # Config options for the Dart API generator.
-pubLibrary: path_cell_api
+# \see run.bat
 pubName: path_cell_api
+pubLibrary: path_cell_api
 pubVersion: 1.0.0
 pubDescription: "Shared API for path_cell."
 pubHomepage: 'https://noisy.studio'
+pubAuthor: Andrii Syrokomskyi
+pubAuthorEmail: signmotion@gmail.com
+serializationLibrary: json_serializable

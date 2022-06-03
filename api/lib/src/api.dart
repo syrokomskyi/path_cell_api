@@ -3,8 +3,6 @@
 //
 
 import 'package:dio/dio.dart';
-import 'package:built_value/serializer.dart';
-import 'package:path_cell_api/src/serializers.dart';
 import 'package:path_cell_api/src/auth/api_key_auth.dart';
 import 'package:path_cell_api/src/auth/basic_auth.dart';
 import 'package:path_cell_api/src/auth/bearer_auth.dart';
@@ -16,15 +14,11 @@ class PathCellApi {
   static const String basePath = r'http://localhost:8080/api/1';
 
   final Dio dio;
-  final Serializers serializers;
-
   PathCellApi({
     Dio? dio,
-    Serializers? serializers,
     String? basePathOverride,
     List<Interceptor>? interceptors,
-  })  : this.serializers = serializers ?? standardSerializers,
-        this.dio = dio ??
+  }) : this.dio = dio ??
             Dio(BaseOptions(
               baseUrl: basePathOverride ?? basePath,
               connectTimeout: 5000,
@@ -80,12 +74,12 @@ class PathCellApi {
   /// Get PlayerApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   PlayerApi getPlayerApi() {
-    return PlayerApi(dio, serializers);
+    return PlayerApi(dio);
   }
 
   /// Get WorldApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   WorldApi getWorldApi() {
-    return WorldApi(dio, serializers);
+    return WorldApi(dio);
   }
 }

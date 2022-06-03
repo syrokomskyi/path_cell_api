@@ -2,110 +2,59 @@
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
 
-import 'package:built_collection/built_collection.dart';
 import 'package:path_cell_api/src/model/type_layer.dart';
-import 'package:built_value/built_value.dart';
-import 'package:built_value/serializer.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 part 'layer.g.dart';
 
-/// Layer
-///
-/// Properties:
-/// * [width]
-/// * [height]
-/// * [typeLayer]
-/// * [area]
-abstract class Layer implements Built<Layer, LayerBuilder> {
-  @BuiltValueField(wireName: r'width')
-  int get width;
+@JsonSerializable(
+  checked: true,
+  createToJson: true,
+  disallowUnrecognizedKeys: false,
+  explicitToJson: true,
+)
+class Layer {
+  /// Returns a new [Layer] instance.
+  Layer({
+    required this.width,
+    required this.height,
+    required this.typeLayer,
+    required this.area,
+  });
 
-  @BuiltValueField(wireName: r'height')
-  int get height;
+  // minimum: 1
+  @JsonKey(name: r'width', required: true, includeIfNull: false)
+  final int width;
 
-  @BuiltValueField(wireName: r'typeLayer')
-  TypeLayer get typeLayer;
-  // enum typeLayerEnum {  place,  ceil,  player,  beast,  plant,  center,  floor,  temperature,  };
+  // minimum: 1
+  @JsonKey(name: r'height', required: true, includeIfNull: false)
+  final int height;
 
-  @BuiltValueField(wireName: r'area')
-  BuiltList<int> get area;
+  @JsonKey(name: r'typeLayer', required: true, includeIfNull: false)
+  final TypeLayer typeLayer;
 
-  Layer._();
-
-  @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(LayerBuilder b) => b;
-
-  factory Layer([void updates(LayerBuilder b)]) = _$Layer;
-
-  @BuiltValueSerializer(custom: true)
-  static Serializer<Layer> get serializer => _$LayerSerializer();
-}
-
-class _$LayerSerializer implements StructuredSerializer<Layer> {
-  @override
-  final Iterable<Type> types = const [Layer, _$Layer];
+  @JsonKey(name: r'area', required: true, includeIfNull: false)
+  final List<int> area;
 
   @override
-  final String wireName = r'Layer';
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Layer &&
+          other.width == width &&
+          other.height == height &&
+          other.typeLayer == typeLayer &&
+          other.area == area;
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Layer object,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[];
-    result
-      ..add(r'width')
-      ..add(serializers.serialize(object.width,
-          specifiedType: const FullType(int)));
-    result
-      ..add(r'height')
-      ..add(serializers.serialize(object.height,
-          specifiedType: const FullType(int)));
-    result
-      ..add(r'typeLayer')
-      ..add(serializers.serialize(object.typeLayer,
-          specifiedType: const FullType(TypeLayer)));
-    result
-      ..add(r'area')
-      ..add(serializers.serialize(object.area,
-          specifiedType: const FullType(BuiltList, [FullType(int)])));
-    return result;
-  }
+  int get hashCode =>
+      width.hashCode + height.hashCode + typeLayer.hashCode + area.hashCode;
+
+  factory Layer.fromJson(Map<String, dynamic> json) => _$LayerFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LayerToJson(this);
 
   @override
-  Layer deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = LayerBuilder();
-
-    final iterator = serialized.iterator;
-    while (iterator.moveNext()) {
-      final key = iterator.current as String;
-      iterator.moveNext();
-      final Object? value = iterator.current;
-
-      switch (key) {
-        case r'width':
-          final valueDes = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
-          result.width = valueDes;
-          break;
-        case r'height':
-          final valueDes = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
-          result.height = valueDes;
-          break;
-        case r'typeLayer':
-          final valueDes = serializers.deserialize(value,
-              specifiedType: const FullType(TypeLayer)) as TypeLayer;
-          result.typeLayer = valueDes;
-          break;
-        case r'area':
-          final valueDes = serializers.deserialize(value,
-                  specifiedType: const FullType(BuiltList, [FullType(int)]))
-              as BuiltList<int>;
-          result.area.replace(valueDes);
-          break;
-      }
-    }
-    return result.build();
+  String toString() {
+    return toJson().toString();
   }
 }

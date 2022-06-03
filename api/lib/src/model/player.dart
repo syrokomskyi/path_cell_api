@@ -2,82 +2,43 @@
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
 
-import 'package:built_value/built_value.dart';
-import 'package:built_value/serializer.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 part 'player.g.dart';
 
-/// Player
-///
-/// Properties:
-/// * [id]
-/// * [nick]
-abstract class Player implements Built<Player, PlayerBuilder> {
-  @BuiltValueField(wireName: r'id')
-  String? get id;
+@JsonSerializable(
+  checked: true,
+  createToJson: true,
+  disallowUnrecognizedKeys: false,
+  explicitToJson: true,
+)
+class Player {
+  /// Returns a new [Player] instance.
+  Player({
+    this.id,
+    required this.nick,
+  });
 
-  @BuiltValueField(wireName: r'nick')
-  String get nick;
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final String? id;
 
-  Player._();
-
-  @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(PlayerBuilder b) => b;
-
-  factory Player([void updates(PlayerBuilder b)]) = _$Player;
-
-  @BuiltValueSerializer(custom: true)
-  static Serializer<Player> get serializer => _$PlayerSerializer();
-}
-
-class _$PlayerSerializer implements StructuredSerializer<Player> {
-  @override
-  final Iterable<Type> types = const [Player, _$Player];
+  @JsonKey(name: r'nick', required: true, includeIfNull: false)
+  final String nick;
 
   @override
-  final String wireName = r'Player';
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Player && other.id == id && other.nick == nick;
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Player object,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[];
-    if (object.id != null) {
-      result
-        ..add(r'id')
-        ..add(serializers.serialize(object.id,
-            specifiedType: const FullType(String)));
-    }
-    result
-      ..add(r'nick')
-      ..add(serializers.serialize(object.nick,
-          specifiedType: const FullType(String)));
-    return result;
-  }
+  int get hashCode => id.hashCode + nick.hashCode;
+
+  factory Player.fromJson(Map<String, dynamic> json) => _$PlayerFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PlayerToJson(this);
 
   @override
-  Player deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = PlayerBuilder();
-
-    final iterator = serialized.iterator;
-    while (iterator.moveNext()) {
-      final key = iterator.current as String;
-      iterator.moveNext();
-      final Object? value = iterator.current;
-
-      switch (key) {
-        case r'id':
-          final valueDes = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
-          result.id = valueDes;
-          break;
-        case r'nick':
-          final valueDes = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
-          result.nick = valueDes;
-          break;
-      }
-    }
-    return result.build();
+  String toString() {
+    return toJson().toString();
   }
 }

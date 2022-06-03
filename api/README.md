@@ -51,10 +51,10 @@ final api = PathCellApi().getPlayerApi();
 final String playerNick = playerNick_example; // String | 
 
 try {
-    final response = await api.createPlayer(playerNick);
+    final response = await api.about(playerNick);
     print(response);
 } catch on DioError (e) {
-    print("Exception when calling PlayerApi->createPlayer: $e\n");
+    print("Exception when calling PlayerApi->about: $e\n");
 }
 
 ```
@@ -65,8 +65,8 @@ All URIs are relative to *http://localhost:8080/api/1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-[*PlayerApi*](doc\PlayerApi.md) | [**createPlayer**](doc\PlayerApi.md#createplayer) | **POST** /player/create/{playerNick} | Create Player.
-[*PlayerApi*](doc\PlayerApi.md) | [**getPlayer**](doc\PlayerApi.md#getplayer) | **GET** /player/about/{playerNick} | Get Player info by login nick.
+[*PlayerApi*](doc\PlayerApi.md) | [**about**](doc\PlayerApi.md#about) | **GET** /player/about/{playerNick} | Get Player info by nick.
+[*PlayerApi*](doc\PlayerApi.md) | [**create**](doc\PlayerApi.md#create) | **POST** /player/create/{playerNick} | Create Player with defined nick.
 [*WorldApi*](doc\WorldApi.md) | [**getLayers**](doc\WorldApi.md#getlayers) | **GET** /world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY} | Returns generated layers by AABB.
 [*WorldApi*](doc\WorldApi.md) | [**uploadWorld**](doc\WorldApi.md#uploadworld) | **POST** /world/{playerNick}/upload | Add a new World to the store.
 
