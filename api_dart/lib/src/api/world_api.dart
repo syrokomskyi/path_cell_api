@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:path_cell_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:path_cell_api/src/model/layer_with_legend.dart';
+import 'package:path_cell_api/src/model/get_layers200_response_inner.dart';
 
 class WorldApi {
   final Dio _dio;
@@ -33,9 +33,9 @@ class WorldApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<LayerWithLegend>] as data
+  /// Returns a [Future] containing a [Response] with a [List<GetLayers200ResponseInner>] as data
   /// Throws [DioError] if API call or serialization fails
-  Future<Response<List<LayerWithLegend>>> getLayers({
+  Future<Response<List<GetLayers200ResponseInner>>> getLayers({
     required String playerNick,
     required String worldNick,
     required int minX,
@@ -77,11 +77,12 @@ class WorldApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<LayerWithLegend> _responseData;
+    List<GetLayers200ResponseInner> _responseData;
 
     try {
-      _responseData = deserialize<List<LayerWithLegend>, LayerWithLegend>(
-          _response.data!, 'List<LayerWithLegend>',
+      _responseData = deserialize<List<GetLayers200ResponseInner>,
+              GetLayers200ResponseInner>(
+          _response.data!, 'List<GetLayers200ResponseInner>',
           growable: true);
     } catch (error, stackTrace) {
       throw DioError(
@@ -92,7 +93,7 @@ class WorldApi {
       )..stackTrace = stackTrace;
     }
 
-    return Response<List<LayerWithLegend>>(
+    return Response<List<GetLayers200ResponseInner>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

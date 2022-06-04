@@ -162,7 +162,10 @@ fabric.properties
 
 !/gradle/wrapper/gradle-wrapper.jar
 
+/node_modules/
+
 # Conventional directory for build output.
+/_build_api/
 /api_dart/doc/
 /api_dart/test/
 /api_dart/.openapi-generator-ignore

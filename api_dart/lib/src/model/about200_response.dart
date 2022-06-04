@@ -4,7 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-part 'player.g.dart';
+part 'about200_response.g.dart';
 
 @JsonSerializable(
   checked: true,
@@ -12,9 +12,9 @@ part 'player.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class Player {
-  /// Returns a new [Player] instance.
-  Player({
+class About200Response {
+  /// Returns a new [About200Response] instance.
+  About200Response({
     this.id,
     required this.nick,
   });
@@ -28,14 +28,15 @@ class Player {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is Player && other.id == id && other.nick == nick;
+      other is About200Response && other.id == id && other.nick == nick;
 
   @override
   int get hashCode => id.hashCode + nick.hashCode;
 
-  factory Player.fromJson(Map<String, dynamic> json) => _$PlayerFromJson(json);
+  factory About200Response.fromJson(Map<String, dynamic> json) =>
+      _$About200ResponseFromJson(json);
 
-  Map<String, dynamic> toJson() => _$PlayerToJson(this);
+  Map<String, dynamic> toJson() => _$About200ResponseToJson(this);
 
   @override
   String toString() {

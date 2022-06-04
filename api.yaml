@@ -3,9 +3,9 @@ openapi: 3.0.1
 # Editor https://app.swaggerhub.com/home
 info:
   description: |
-    API for server of the project `path_cell`.
+    API for the project `path_cell`.
   version: "1.0.0"
-  title: Path Cell Server
+  title: Path Cell API
   contact:
     email: signmotion@gmail.com
 

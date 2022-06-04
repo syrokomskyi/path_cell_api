@@ -1,34 +1,39 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'layer_with_legend.dart';
+part of 'get_layers200_response_inner.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-LayerWithLegend _$LayerWithLegendFromJson(Map<String, dynamic> json) =>
+GetLayers200ResponseInner _$GetLayers200ResponseInnerFromJson(
+        Map<String, dynamic> json) =>
     $checkedCreate(
-      'LayerWithLegend',
+      'GetLayers200ResponseInner',
       json,
       ($checkedConvert) {
         $checkKeys(
           json,
           requiredKeys: const ['layer', 'legend'],
         );
-        final val = LayerWithLegend(
+        final val = GetLayers200ResponseInner(
           layer: $checkedConvert(
-              'layer', (v) => Layer.fromJson(v as Map<String, dynamic>)),
+              'layer',
+              (v) => GetLayers200ResponseInnerLayer.fromJson(
+                  v as Map<String, dynamic>)),
           legend: $checkedConvert(
               'legend',
               (v) => (v as List<dynamic>)
-                  .map((e) => PointContent.fromJson(e as Map<String, dynamic>))
+                  .map((e) => GetLayers200ResponseInnerLegendInner.fromJson(
+                      e as Map<String, dynamic>))
                   .toList()),
         );
         return val;
       },
     );
 
-Map<String, dynamic> _$LayerWithLegendToJson(LayerWithLegend instance) =>
+Map<String, dynamic> _$GetLayers200ResponseInnerToJson(
+        GetLayers200ResponseInner instance) =>
     <String, dynamic>{
       'layer': instance.layer.toJson(),
       'legend': instance.legend.map((e) => e.toJson()).toList(),

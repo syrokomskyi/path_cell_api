@@ -2,4 +2,4 @@ name: maxY
 in: path
 required: true
 schema:
-  $ref: 'schemas/CoordInt.yaml'
+  $ref: '../schemas/CoordInt.yaml'

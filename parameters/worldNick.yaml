@@ -2,4 +2,4 @@ name: worldNick
 in: path
 required: true
 schema:
-  $ref: 'schemas/WorldNick.yaml'
+  $ref: '../schemas/WorldNick.yaml'

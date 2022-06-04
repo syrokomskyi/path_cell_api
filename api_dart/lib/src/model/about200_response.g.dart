@@ -1,20 +1,21 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'player.dart';
+part of 'about200_response.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-Player _$PlayerFromJson(Map<String, dynamic> json) => $checkedCreate(
-      'Player',
+About200Response _$About200ResponseFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      'About200Response',
       json,
       ($checkedConvert) {
         $checkKeys(
           json,
           requiredKeys: const ['nick'],
         );
-        final val = Player(
+        final val = About200Response(
           id: $checkedConvert('id', (v) => v as String?),
           nick: $checkedConvert('nick', (v) => v as String),
         );
@@ -22,7 +23,7 @@ Player _$PlayerFromJson(Map<String, dynamic> json) => $checkedCreate(
       },
     );
 
-Map<String, dynamic> _$PlayerToJson(Player instance) {
+Map<String, dynamic> _$About200ResponseToJson(About200Response instance) {
   final val = <String, dynamic>{};
 
   void writeNotNull(String key, dynamic value) {

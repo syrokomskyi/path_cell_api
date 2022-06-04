@@ -4,7 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-part 'point_content.g.dart';
+part 'get_layers200_response_inner_legend_inner.g.dart';
 
 @JsonSerializable(
   checked: true,
@@ -12,9 +12,9 @@ part 'point_content.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class PointContent {
-  /// Returns a new [PointContent] instance.
-  PointContent({
+class GetLayers200ResponseInnerLegendInner {
+  /// Returns a new [GetLayers200ResponseInnerLegendInner] instance.
+  GetLayers200ResponseInnerLegendInner({
     required this.color,
     required this.nick,
   });
@@ -28,15 +28,19 @@ class PointContent {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is PointContent && other.color == color && other.nick == nick;
+      other is GetLayers200ResponseInnerLegendInner &&
+          other.color == color &&
+          other.nick == nick;
 
   @override
   int get hashCode => color.hashCode + nick.hashCode;
 
-  factory PointContent.fromJson(Map<String, dynamic> json) =>
-      _$PointContentFromJson(json);
+  factory GetLayers200ResponseInnerLegendInner.fromJson(
+          Map<String, dynamic> json) =>
+      _$GetLayers200ResponseInnerLegendInnerFromJson(json);
 
-  Map<String, dynamic> toJson() => _$PointContentToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetLayers200ResponseInnerLegendInnerToJson(this);
 
   @override
   String toString() {

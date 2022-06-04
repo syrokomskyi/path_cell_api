@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:path_cell_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:path_cell_api/src/model/player.dart';
+import 'package:path_cell_api/src/model/about200_response.dart';
 
 class PlayerApi {
   final Dio _dio;
@@ -28,9 +28,9 @@ class PlayerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Player] as data
+  /// Returns a [Future] containing a [Response] with a [About200Response] as data
   /// Throws [DioError] if API call or serialization fails
-  Future<Response<Player>> about({
+  Future<Response<About200Response>> about({
     required String playerNick,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -61,10 +61,11 @@ class PlayerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Player _responseData;
+    About200Response _responseData;
 
     try {
-      _responseData = deserialize<Player, Player>(_response.data!, 'Player',
+      _responseData = deserialize<About200Response, About200Response>(
+          _response.data!, 'About200Response',
           growable: true);
     } catch (error, stackTrace) {
       throw DioError(
@@ -75,7 +76,7 @@ class PlayerApi {
       )..stackTrace = stackTrace;
     }
 
-    return Response<Player>(
+    return Response<About200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -99,9 +100,9 @@ class PlayerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Player] as data
+  /// Returns a [Future] containing a [Response] with a [About200Response] as data
   /// Throws [DioError] if API call or serialization fails
-  Future<Response<Player>> create({
+  Future<Response<About200Response>> create({
     required String playerNick,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -132,10 +133,11 @@ class PlayerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Player _responseData;
+    About200Response _responseData;
 
     try {
-      _responseData = deserialize<Player, Player>(_response.data!, 'Player',
+      _responseData = deserialize<About200Response, About200Response>(
+          _response.data!, 'About200Response',
           growable: true);
     } catch (error, stackTrace) {
       throw DioError(
@@ -146,7 +148,7 @@ class PlayerApi {
       )..stackTrace = stackTrace;
     }
 
-    return Response<Player>(
+    return Response<About200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
