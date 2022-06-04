@@ -5,11 +5,11 @@
 rmdir /S /Q api_dart
 
 @rem \thanks Use OpenApi generator to share your models between Flutter and your backend | Guillaume Bernos https://youtu.be/kPW7ccu9Yvk
-call swagger-cli bundle "api.yaml" --outfile "_build_api/api.yaml" --type yaml --dereference
+@rem call swagger-cli bundle "api.yaml" --outfile "_build_api/api.yaml" --type yaml --dereference
 
 call java -jar openapi-generator-cli-6.0.0.jar ^
 generate ^
--i "_build_api/api.yaml" ^
+-i "api.yaml" ^
 --enable-post-process-file ^
 -g dart-dio ^
 -c "api_dart_config.yaml" ^

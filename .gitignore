@@ -165,9 +165,14 @@ fabric.properties
 /node_modules/
 
 # Conventional directory for build output.
-/_build_api/
+# api_dart
 /api_dart/doc/
 /api_dart/test/
 /api_dart/.openapi-generator-ignore
 /api_dart/.openapi-generator/FILES
 /api_dart/.openapi-generator/VERSION
+
+#api_typescript
+/api_typescript/.openapi-generator-ignore
+/api_typescript/.openapi-generator/FILES
+/api_typescript/.openapi-generator/VERSION

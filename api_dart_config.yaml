@@ -1,5 +1,5 @@
-# Config options for the Dart API generator.
-# \see run.bat
+# Config options for `dart-dio` API generator.
+# \see https://openapi-generator.tech/docs/generators/dart-dio
 pubName: path_cell_api
 pubLibrary: path_cell_api
 pubVersion: 1.0.0

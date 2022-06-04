@@ -1,0 +1,4 @@
+# Config options for `typescript-node`` API generator.
+# \see https://openapi-generator.tech/docs/generators/typescript-node/
+enumPropertyNaming: original
+npmName: path_cell_api

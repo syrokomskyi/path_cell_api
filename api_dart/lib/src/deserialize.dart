@@ -1,7 +1,7 @@
-import 'package:path_cell_api/src/model/about200_response.dart';
-import 'package:path_cell_api/src/model/get_layers200_response_inner.dart';
-import 'package:path_cell_api/src/model/get_layers200_response_inner_layer.dart';
-import 'package:path_cell_api/src/model/get_layers200_response_inner_legend_inner.dart';
+import 'package:path_cell_api/src/model/layer.dart';
+import 'package:path_cell_api/src/model/layer_with_legend.dart';
+import 'package:path_cell_api/src/model/player.dart';
+import 'package:path_cell_api/src/model/point_content.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -22,18 +22,17 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
-    case 'About200Response':
-      return About200Response.fromJson(value as Map<String, dynamic>)
+    case 'Layer':
+      return Layer.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LayerWithLegend':
+      return LayerWithLegend.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GetLayers200ResponseInner':
-      return GetLayers200ResponseInner.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'GetLayers200ResponseInnerLayer':
-      return GetLayers200ResponseInnerLayer.fromJson(
-          value as Map<String, dynamic>) as ReturnType;
-    case 'GetLayers200ResponseInnerLegendInner':
-      return GetLayers200ResponseInnerLegendInner.fromJson(
-          value as Map<String, dynamic>) as ReturnType;
+    case 'Player':
+      return Player.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PointContent':
+      return PointContent.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'TypeLayer':
+
     default:
       RegExpMatch? match;
 

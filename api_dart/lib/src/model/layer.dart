@@ -2,9 +2,10 @@
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
 
+import 'package:path_cell_api/src/model/type_layer.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-part 'get_layers200_response_inner_layer.g.dart';
+part 'layer.g.dart';
 
 @JsonSerializable(
   checked: true,
@@ -12,9 +13,9 @@ part 'get_layers200_response_inner_layer.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class GetLayers200ResponseInnerLayer {
-  /// Returns a new [GetLayers200ResponseInnerLayer] instance.
-  GetLayers200ResponseInnerLayer({
+class Layer {
+  /// Returns a new [Layer] instance.
+  Layer({
     required this.width,
     required this.height,
     required this.typeLayer,
@@ -30,7 +31,7 @@ class GetLayers200ResponseInnerLayer {
   final int height;
 
   @JsonKey(name: r'typeLayer', required: true, includeIfNull: false)
-  final GetLayers200ResponseInnerLayerTypeLayerEnum typeLayer;
+  final TypeLayer typeLayer;
 
   @JsonKey(name: r'area', required: true, includeIfNull: false)
   final List<int> area;
@@ -38,7 +39,7 @@ class GetLayers200ResponseInnerLayer {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is GetLayers200ResponseInnerLayer &&
+      other is Layer &&
           other.width == width &&
           other.height == height &&
           other.typeLayer == typeLayer &&
@@ -48,32 +49,12 @@ class GetLayers200ResponseInnerLayer {
   int get hashCode =>
       width.hashCode + height.hashCode + typeLayer.hashCode + area.hashCode;
 
-  factory GetLayers200ResponseInnerLayer.fromJson(Map<String, dynamic> json) =>
-      _$GetLayers200ResponseInnerLayerFromJson(json);
+  factory Layer.fromJson(Map<String, dynamic> json) => _$LayerFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetLayers200ResponseInnerLayerToJson(this);
+  Map<String, dynamic> toJson() => _$LayerToJson(this);
 
   @override
   String toString() {
     return toJson().toString();
   }
-}
-
-enum GetLayers200ResponseInnerLayerTypeLayerEnum {
-  @JsonValue(r'place')
-  place,
-  @JsonValue(r'ceil')
-  ceil,
-  @JsonValue(r'player')
-  player,
-  @JsonValue(r'beast')
-  beast,
-  @JsonValue(r'plant')
-  plant,
-  @JsonValue(r'center')
-  center,
-  @JsonValue(r'floor')
-  floor,
-  @JsonValue(r'temperature')
-  temperature,
 }

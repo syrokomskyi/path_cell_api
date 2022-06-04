@@ -73,10 +73,11 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
- - [About200Response](doc\About200Response.md)
- - [GetLayers200ResponseInner](doc\GetLayers200ResponseInner.md)
- - [GetLayers200ResponseInnerLayer](doc\GetLayers200ResponseInnerLayer.md)
- - [GetLayers200ResponseInnerLegendInner](doc\GetLayers200ResponseInnerLegendInner.md)
+ - [Layer](doc\Layer.md)
+ - [LayerWithLegend](doc\LayerWithLegend.md)
+ - [Player](doc\Player.md)
+ - [PointContent](doc\PointContent.md)
+ - [TypeLayer](doc\TypeLayer.md)
 
 
 ## Documentation For Authorization
