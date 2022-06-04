@@ -1,4 +1,4 @@
-rmdir /S /Q api
+rmdir /S /Q api_dart
 
 @rem \thanks Use OpenApi generator to share your models between Flutter and your backend | Guillaume Bernos https://youtu.be/kPW7ccu9Yvk
 java -jar openapi-generator-cli-6.0.0.jar ^
@@ -6,23 +6,23 @@ generate ^
 -i api.yaml ^
 --enable-post-process-file ^
 -g dart-dio ^
--c api_config.yaml ^
+-c api_dart_config.yaml ^
 --additional-properties=pubName=path_cell_api,generateAliasAsModel=false ^
--o api
+-o api_dart
 
 dart format . &^
-cd api &^
+cd api_dart &^
 flutter pub get &^
 flutter pub run build_runner build &^
 cd .. &^
-echo Spreading `api` folder to `path_cell_server\api`... &^
-rmdir /S /Q "..\path_cell_server\api" &^
-xcopy /E /I "api\lib" "..\path_cell_server\api\lib" &^
-copy "api\pubspec.*" "..\path_cell_server\api\" &^
-echo Spreading `api` folder to `path_cell\api`... &^
-rmdir /S /Q "..\path_cell\api" &^
-xcopy /E /I "api\lib" "..\path_cell\api\lib" &^
-copy "api\pubspec.*" "..\path_cell\api\"
+echo Spreading `api_dart` folder to `path_cell_server\api_dart`... &^
+rmdir /S /Q "..\path_cell_server\api_dart" &^
+xcopy /E /I "api_dart\lib" "..\path_cell_server\api_dart\lib" &^
+copy "api_dart\pubspec.*" "..\path_cell_server\api_dart\" &^
+echo Spreading `api_dart` folder to `path_cell\api_dart`... &^
+rmdir /S /Q "..\path_cell\api_dart" &^
+xcopy /E /I "api_dart\lib" "..\path_cell\api_dart\lib" &^
+copy "api_dart\pubspec.*" "..\path_cell\api_dart\"
 
 
 @rem TODO @echo Commit and push to bitbucket repository...
