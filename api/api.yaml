@@ -1,0 +1,87 @@
+openapi: 3.0.1
+
+# Editor https://app.swaggerhub.com/home
+info:
+  description: |
+    API for the project `path_cell`.
+  version: "1.0.0"
+  title: Path Cell API
+  contact:
+    email: signmotion@gmail.com
+
+tags:
+  - name: world
+    description: Everything about World.
+  - name: player
+    description: Operations about Player.
+
+servers:
+  - description: API for testing. See `path_cell_server` `Config`.
+    url: http://localhost:8080/api/1
+
+paths:
+  # TODO '/world/{playerNick}/upload':
+  #  $ref: 'paths/world_upload.yaml'
+
+  # TODO '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
+  #  $ref: 'paths/world_getLayers.yaml'
+
+  '/player/about/{playerNick}':
+    get:
+      tags:
+        - player
+      summary: Get Player info by nick.
+      operationId: about
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '400':
+          description: Invalid nickname supplied.
+        '404':
+          description: Player not found.
+
+  # TODO '/player/create/{playerNick}':
+  #  $ref: 'paths/player_create.yaml'
+
+  # TODO '/player/login':
+  #  $ref: 'paths/player_login.yaml'
+
+  # TODO '/player/logout':
+  #  $ref: 'paths/player_logout.yaml'
+
+components:
+  parameters:
+    playerNick:
+      name: playerNick
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/PlayerNick'
+
+  schemas:
+    Id:
+      type: string
+      format: uuid
+
+    Nick:
+      type: string
+      minLength: 2
+
+    Player:
+      type: object
+      required:
+        - nick
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        nick:
+          $ref: '#/components/schemas/PlayerNick'
+
+    PlayerNick:
+      $ref: '#/components/schemas/Nick'

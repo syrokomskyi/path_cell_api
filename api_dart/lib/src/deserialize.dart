@@ -1,7 +1,4 @@
-import 'package:path_cell_api/src/model/layer.dart';
-import 'package:path_cell_api/src/model/layer_with_legend.dart';
 import 'package:path_cell_api/src/model/player.dart';
-import 'package:path_cell_api/src/model/point_content.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -22,17 +19,8 @@ ReturnType deserialize<ReturnType, BaseType>(dynamic value, String targetType,
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
-    case 'Layer':
-      return Layer.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'LayerWithLegend':
-      return LayerWithLegend.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
     case 'Player':
       return Player.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'PointContent':
-      return PointContent.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'TypeLayer':
-
     default:
       RegExpMatch? match;
 
