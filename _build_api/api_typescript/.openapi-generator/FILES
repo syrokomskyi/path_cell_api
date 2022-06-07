@@ -1,0 +1,10 @@
+.gitignore
+.openapi-generator-ignore
+api.ts
+api/apis.ts
+api/playerApi.ts
+git_push.sh
+model/models.ts
+model/player.ts
+package.json
+tsconfig.json
