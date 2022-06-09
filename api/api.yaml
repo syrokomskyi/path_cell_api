@@ -42,12 +42,50 @@ paths:
               schema:
                 $ref: '#/components/schemas/Player'
         '400':
-          description: Invalid nickname supplied.
+          description: Invalid nick supplied.
         '404':
           description: Player not found.
 
-  # TODO '/player/create/{playerNick}':
-  #  $ref: 'paths/player_create.yaml'
+  '/player/create/{playerNick}':
+    post:
+      tags:
+        - player
+      summary: Create Player with defined nick.
+      operationId: create
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+      responses:
+        '200':
+          description: Successful created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '400':
+          description: Invalid nick supplied.
+        '404':
+          description: Player not created.
+
+  '/player/spawn/{playerNick}/{worldNick}':
+    put:
+      tags:
+        - player
+      summary: Inact exists Player to exists World to defined spawn point.
+      operationId: spawn
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/worldNick'
+      responses:
+        '200':
+          description: Successful spawned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboutSpawn'
+        '400':
+          description: Invalid player or world nicks supplied.
+        '404':
+          description: Player not spawned.
 
   # TODO '/player/login':
   #  $ref: 'paths/player_login.yaml'
@@ -64,7 +102,28 @@ components:
       schema:
         $ref: '#/components/schemas/PlayerNick'
 
+    worldNick:
+      name: worldNick
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/WorldNick'
+
   schemas:
+    AboutSpawn:
+      type: object
+      required:
+        - nick
+        - spawnArea
+        - worldNick
+      properties:
+        playerNick:
+          $ref: '#/components/schemas/PlayerNick'
+        spawnArea:
+          $ref: '#/components/schemas/SpawnArea'
+        worldNick:
+          $ref: '#/components/schemas/WorldNick'
+
     Id:
       type: string
       format: uuid
@@ -84,4 +143,34 @@ components:
           $ref: '#/components/schemas/PlayerNick'
 
     PlayerNick:
+      $ref: '#/components/schemas/Nick'
+
+    SpawnArea:
+      type: object
+      required:
+        - xy
+      properties:
+        xy:
+          $ref: '#/components/schemas/Xy'
+        radius:
+          type: number
+          format: float
+          default: 0.5
+
+    Xy:
+      type: object
+      required:
+        - x
+        - y
+      properties:
+        x:
+          type: number
+          format: float
+          default: 0
+        y:
+          type: number
+          format: float
+          default: 0
+
+    WorldNick:
       $ref: '#/components/schemas/Nick'
