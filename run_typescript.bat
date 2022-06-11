@@ -13,6 +13,6 @@ generate ^
 --additional-properties=supportsES6=true,generateAliasAsModel=false ^
 -o "_build_api\api_typescript"
 
-@rem echo Spreading `_build_api\api_typescript` folder to `path_cell_cloud\functions\src\api`...
-@rem rmdir /S /Q "..\path_cell_cloud\functions\src\api"
-@rem xcopy /E /I "_build_api\api_typescript" "..\path_cell_cloud\functions\src\api"
+echo Spreading `_build_api\api_typescript` folder to `path_cell_cloud\functions\src\api`...
+rmdir /S /Q "..\path_cell_cloud\functions\src\api"
+xcopy /E /I "_build_api\api_typescript" "..\path_cell_cloud\functions\src\api"

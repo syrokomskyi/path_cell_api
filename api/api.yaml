@@ -20,12 +20,6 @@ servers:
     url: http://localhost:8080/api/1
 
 paths:
-  # TODO '/world/{playerNick}/upload':
-  #  $ref: 'paths/world_upload.yaml'
-
-  # TODO '/world/{playerNick}/{worldNick}/getLayers/{minX}/{minY}/{maxX}/{maxY}':
-  #  $ref: 'paths/world_getLayers.yaml'
-
   '/player/about/{playerNick}':
     get:
       tags:
@@ -93,8 +87,97 @@ paths:
   # TODO '/player/logout':
   #  $ref: 'paths/player_logout.yaml'
 
+  # TODO '/world/{playerNick}/upload':
+  #  $ref: 'paths/world_upload.yaml'
+
+  '/world/{playerNick}/{worldNick}/cellPoint/{wx}/{wy}':
+    get:
+      tags:
+        - world
+      summary: Get cell point from World by nicks and xy-coordinate.
+      operationId: cellPoint
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/worldNick'
+        - $ref: '#/components/parameters/wx'
+        - $ref: '#/components/parameters/wy'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CellPoint'
+        '400':
+          description: Invalid nick(s) or coordinates supplied.
+        '404':
+          description: Player / World not found.
+
+  '/world/{playerNick}/{worldNick}/genDepth/{cx}/{cy}':
+    get:
+      tags:
+        - world
+      summary: Get `gen depth` from World by nicks and xy-coordinate.
+      operationId: genDepth
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/worldNick'
+        - $ref: '#/components/parameters/cx'
+        - $ref: '#/components/parameters/cy'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenDepth'
+        '400':
+          description: Invalid nick(s) or coordinates supplied.
+        '404':
+          description: Player / World not found.
+
+  '/world/{playerNick}/{worldNick}/inactDepth/{cx}/{cy}':
+    get:
+      tags:
+        - world
+      summary: Get `inact depth` from World by nicks and xy-coordinate.
+      operationId: inactDepth
+      parameters:
+        - $ref: '#/components/parameters/playerNick'
+        - $ref: '#/components/parameters/worldNick'
+        - $ref: '#/components/parameters/cx'
+        - $ref: '#/components/parameters/cy'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InactDepth'
+        '400':
+          description: Invalid nick(s) or coordinates supplied.
+        '404':
+          description: Player / World not found.
+
+
 components:
   parameters:
+    cx:
+      description: A coordinate of cell.
+      name: cx
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Coord'
+
+    cy:
+      description: A coordinate of cell.
+      name: cy
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Coord'
+
     playerNick:
       name: playerNick
       in: path
@@ -109,7 +192,26 @@ components:
       schema:
         $ref: '#/components/schemas/WorldNick'
 
+    wx:
+      description: A coordinate of World.
+      name: wx
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Coord'
+
+    wy:
+      description: A coordinate of World.
+      name: wy
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Coord'
+
   schemas:
+    About:
+      $ref: '#/components/schemas/Json'
+
     AboutSpawn:
       type: object
       required:
@@ -124,9 +226,138 @@ components:
         worldNick:
           $ref: '#/components/schemas/WorldNick'
 
+    CellPoint:
+      type: array
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/LayerPoint'
+
+    Component:
+      type: object
+      required:
+        - nameComponent
+        - about
+      properties:
+        nameComponent:
+          $ref: '#/components/schemas/NameComponent'
+        about:
+          description: JSON which describe the component.
+          $ref: '#/components/schemas/About'
+
+    Coord:
+        type: number
+        format: float
+        default: 0
+
+    GenComponent:
+      type: object
+      required:
+        - nameComponent
+        - xy
+        - about
+      properties:
+        nameComponent:
+          $ref: '#/components/schemas/NameComponent'
+        xy:
+          description: |
+            Coordinates into the *inact layer*.
+            TODO Replace to `Location`. We can have not only cartesian coordinates.
+          $ref: '#/components/schemas/Xy'
+        about:
+          description: Keep all characteristics of gen component.
+          $ref: '#/components/schemas/About'
+
+    GenDepth:
+      type: array
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/GenLayer'
+
+    GenLayer:
+      type: object
+      required:
+        - nameLayer
+        - components
+      properties:
+        nameLayer:
+          $ref: '#/components/schemas/NameLayer'
+        components:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/GenComponent'
+
     Id:
       type: string
       format: uuid
+
+    InactComponent:
+      type: object
+      required:
+        - name
+        - nameComponent
+        - xy
+        - about
+      properties:
+        name:
+          description: This is an inact name, not component name!
+          $ref: '#/components/schemas/Name'
+        nameComponent:
+          $ref: '#/components/schemas/NameComponent'
+        xy:
+          description: |
+            Coordinates into the *inact layer*.
+            TODO Replace to `Location`. We can have not only cartesian coordinates.
+          $ref: '#/components/schemas/Xy'
+        about:
+          description: Keep all characteristics of inact component.
+          $ref: '#/components/schemas/About'
+
+    InactDepth:
+      type: array
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/InactLayer'
+
+    InactLayer:
+      type: object
+      required:
+        - nameLayer
+        - components
+      properties:
+        nameLayer:
+          $ref: '#/components/schemas/NameLayer'
+        components:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/InactComponent'
+
+    Json:
+      description: Some string in the JSON format.
+      type: string
+      minLength: 3
+
+    LayerPoint:
+      type: object
+      required:
+        - name
+        - component
+      properties:
+        name:
+          $ref: '#/components/schemas/NameLayer'
+        component:
+          $ref: '#/components/schemas/Component'
+
+    Name:
+      type: string
+      minLength: 1
+
+    NameComponent:
+      $ref: '#/components/schemas/Name'
+
+    NameLayer:
+      $ref: '#/components/schemas/Name'
 
     Nick:
       type: string
@@ -145,17 +376,43 @@ components:
     PlayerNick:
       $ref: '#/components/schemas/Nick'
 
-    SpawnArea:
+    Radius:
+      type: number
+      format: float
+      default: 0.5
+
+    Sight:
       type: object
       required:
+        - playerNick
+        - worldNick
         - xy
+        - radius
       properties:
+        playerNick:
+          $ref: '#/components/schemas/PlayerNick'
+        worldNick:
+          $ref: '#/components/schemas/WorldNick'
         xy:
           $ref: '#/components/schemas/Xy'
         radius:
-          type: number
-          format: float
-          default: 0.5
+          $ref: '#/components/schemas/Radius'
+
+    SpawnArea:
+      type: object
+      required:
+        - name
+        - xy
+      properties:
+        name:
+          $ref: '#/components/schemas/Name'
+        xy:
+          $ref: '#/components/schemas/Xy'
+        radius:
+          $ref: '#/components/schemas/Radius'
+
+    WorldNick:
+      $ref: '#/components/schemas/Nick'
 
     Xy:
       type: object
@@ -164,13 +421,6 @@ components:
         - y
       properties:
         x:
-          type: number
-          format: float
-          default: 0
+          $ref: '#/components/schemas/Coord'
         y:
-          type: number
-          format: float
-          default: 0
-
-    WorldNick:
-      $ref: '#/components/schemas/Nick'
+          $ref: '#/components/schemas/Coord'
