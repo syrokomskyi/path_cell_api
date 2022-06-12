@@ -232,6 +232,16 @@ components:
       items:
         $ref: '#/components/schemas/LayerPoint'
 
+    CircleShape:
+      allOf:
+        - $ref: '#/components/schemas/Shape'
+        - type: object
+          required:
+            - radius
+          properties:
+            radius:
+              $ref: '#/components/schemas/Radius'
+
     Component:
       type: object
       required:
@@ -248,6 +258,32 @@ components:
         type: number
         format: float
         default: 0
+
+    Gen:
+      type: object
+      required:
+        - name
+        - description
+        - xy
+        - shape
+        - gens
+      properties:
+        name:
+          $ref: '#/components/schemas/NameGen'
+        description:
+          $ref: '#/components/schemas/NameLayer'
+        xy:
+          $ref: '#/components/schemas/Xy'
+        shape:
+          anyOf:
+            - $ref: '#/components/schemas/CircleShape'
+            - $ref: '#/components/schemas/PolygonShape'
+            - $ref: '#/components/schemas/RectangleShape'
+        gens:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Gen'
 
     GenComponent:
       type: object
@@ -286,6 +322,12 @@ components:
           uniqueItems: true
           items:
             $ref: '#/components/schemas/GenComponent'
+
+    Height:
+      type: number
+      format: float
+      minimum: 0
+      default: 1
 
     Id:
       type: string
@@ -356,6 +398,9 @@ components:
     NameComponent:
       $ref: '#/components/schemas/Name'
 
+    NameGen:
+      $ref: '#/components/schemas/Name'
+
     NameLayer:
       $ref: '#/components/schemas/Name'
 
@@ -376,10 +421,49 @@ components:
     PlayerNick:
       $ref: '#/components/schemas/Nick'
 
+    PolygonShape:
+      allOf:
+        - $ref: '#/components/schemas/Shape'
+        - type: object
+          required:
+            - points
+          properties:
+            points:
+              description: All points normalized to left top corner.
+              type: array
+              items:
+                $ref: '#/components/schemas/Xy'
+
     Radius:
       type: number
       format: float
+      minimum: 0
       default: 0.5
+
+    RectangleShape:
+      allOf:
+        - $ref: '#/components/schemas/Shape'
+        - type: object
+          required:
+            - width
+            - height
+          properties:
+            width:
+              $ref: '#/components/schemas/Width'
+            height:
+              $ref: '#/components/schemas/Height'
+
+    Shape:
+      type: object
+      required:
+        - typeSchema
+      properties:
+        typeSchema:
+          type: string
+          enum:
+            - circle
+            - polygon
+            - rectangle
 
     Sight:
       type: object
@@ -410,6 +494,12 @@ components:
           $ref: '#/components/schemas/Xy'
         radius:
           $ref: '#/components/schemas/Radius'
+
+    Width:
+      type: number
+      format: float
+      minimum: 0
+      default: 1
 
     WorldNick:
       $ref: '#/components/schemas/Nick'
