@@ -19,12 +19,14 @@ servers:
   - description: API for testing. See `path_cell_server` `Config`.
     url: http://localhost:8080/api/1
 
+
 paths:
   '/player/about/{playerNick}':
     get:
       tags:
         - player
-      summary: Get Player info by nick.
+      summary: |
+        Get Player info by nick.
       operationId: about
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -44,7 +46,8 @@ paths:
     post:
       tags:
         - player
-      summary: Create Player with defined nick.
+      summary: |
+        Create Player with defined nick.
       operationId: create
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -64,7 +67,8 @@ paths:
     put:
       tags:
         - player
-      summary: Inact exists Player to exists World to defined spawn point.
+      summary: |
+        Inact exists Player to exists World to defined spawn point.
       operationId: spawn
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -94,7 +98,8 @@ paths:
     get:
       tags:
         - world
-      summary: Get cell point from World by nicks and xy-coordinate.
+      summary: |
+        Get cell point from World by nicks and xy-coordinate.
       operationId: cellPoint
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -117,7 +122,8 @@ paths:
     get:
       tags:
         - world
-      summary: Get `gen depth` from World by nicks and xy-coordinate.
+      summary: |
+        Get `gen depth` from World by nicks and xy-coordinate.
       operationId: genDepth
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -140,7 +146,8 @@ paths:
     get:
       tags:
         - world
-      summary: Get `inact depth` from World by nicks and xy-coordinate.
+      summary: |
+        Get `inact depth` from World by nicks and xy-coordinate.
       operationId: inactDepth
       parameters:
         - $ref: '#/components/parameters/playerNick'
@@ -168,7 +175,7 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/Coord'
+        $ref: '#/components/schemas/Coord1D'
 
     cy:
       description: A coordinate of cell.
@@ -176,7 +183,7 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/Coord'
+        $ref: '#/components/schemas/Coord1D'
 
     playerNick:
       name: playerNick
@@ -198,7 +205,7 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/Coord'
+        $ref: '#/components/schemas/Coord1D'
 
     wy:
       description: A coordinate of World.
@@ -206,7 +213,7 @@ components:
       in: path
       required: true
       schema:
-        $ref: '#/components/schemas/Coord'
+        $ref: '#/components/schemas/Coord1D'
 
   schemas:
     About:
@@ -226,19 +233,48 @@ components:
         worldNick:
           $ref: '#/components/schemas/WorldNick'
 
+    Bounds:
+      description: |
+        Bounds are represented as minimum and maximum pairs coordinates.
+      type: object
+      required:
+        - minX
+        - minY
+        - maxX
+        - maxY
+      properties:
+        minX:
+          $ref: '#/components/schemas/Coord1D'
+        minY:
+          $ref: '#/components/schemas/Coord1D'
+        maxX:
+          $ref: '#/components/schemas/Coord1D'
+        maxY:
+          $ref: '#/components/schemas/Coord1D'
+
     CellPoint:
       type: array
-      uniqueItems: true
+      #uniqueItems: true
       items:
         $ref: '#/components/schemas/LayerPoint'
+
+    Circle:
+      description: |
+        Circle is represented as center coordinates and radius.
+      type: object
+      required:
+        - center
+        - radius
+      properties:
+        center:
+          $ref: '#/components/schemas/Xy'
+        radius:
+          $ref: '#/components/schemas/Radius'
 
     CircleShape:
       allOf:
         - $ref: '#/components/schemas/Shape'
-        - type: object
-          required:
-            - radius
-          properties:
+        - properties:
             radius:
               $ref: '#/components/schemas/Radius'
 
@@ -254,36 +290,63 @@ components:
           description: JSON which describe the component.
           $ref: '#/components/schemas/About'
 
-    Coord:
-        type: number
-        format: float
-        default: 0
+    Coord1D:
+      description: \see Xy
+      type: number
+      format: float
+      default: 0
+
+    Description:
+      type: string
 
     Gen:
       type: object
       required:
         - name
-        - description
         - xy
         - shape
-        - gens
+        - serviceId
       properties:
         name:
           $ref: '#/components/schemas/NameGen'
         description:
-          $ref: '#/components/schemas/NameLayer'
+          $ref: '#/components/schemas/Description'
         xy:
           $ref: '#/components/schemas/Xy'
         shape:
-          anyOf:
+          oneOf:
             - $ref: '#/components/schemas/CircleShape'
             - $ref: '#/components/schemas/PolygonShape'
             - $ref: '#/components/schemas/RectangleShape'
+        data:
+          $ref: '#/components/schemas/Data'
         gens:
           type: array
-          uniqueItems: true
+          #uniqueItems: true - We need Array, not Set.
           items:
             $ref: '#/components/schemas/Gen'
+        base:
+          $ref: '#/components/schemas/NameGen'
+        serviceId:
+          description: |
+            Id for keep in touch with source.
+            For example, with TiledMap.
+          $ref: '#/components/schemas/NumericId'
+
+    DataPair:
+      properties:
+        key:
+          type: string
+        value:
+          oneOf:
+            - type: boolean
+            - type: number
+            - type: string
+
+    Data:
+      type: array
+      items:
+        $ref: '#/components/schemas/DataPair'
 
     GenComponent:
       type: object
@@ -300,12 +363,13 @@ components:
             TODO Replace to `Location`. We can have not only cartesian coordinates.
           $ref: '#/components/schemas/Xy'
         about:
-          description: Keep all characteristics of gen component.
+          description: |
+            Keep all characteristics of gen component.
           $ref: '#/components/schemas/About'
 
     GenDepth:
       type: array
-      uniqueItems: true
+      #uniqueItems: true
       items:
         $ref: '#/components/schemas/GenLayer'
 
@@ -319,7 +383,7 @@ components:
           $ref: '#/components/schemas/NameLayer'
         components:
           type: array
-          uniqueItems: true
+          #uniqueItems: true
           items:
             $ref: '#/components/schemas/GenComponent'
 
@@ -342,7 +406,8 @@ components:
         - about
       properties:
         name:
-          description: This is an inact name, not component name!
+          description: |
+            This is an inact name, not component name!
           $ref: '#/components/schemas/Name'
         nameComponent:
           $ref: '#/components/schemas/NameComponent'
@@ -352,12 +417,13 @@ components:
             TODO Replace to `Location`. We can have not only cartesian coordinates.
           $ref: '#/components/schemas/Xy'
         about:
-          description: Keep all characteristics of inact component.
+          description: |
+            Keep all characteristics of inact component.
           $ref: '#/components/schemas/About'
 
     InactDepth:
       type: array
-      uniqueItems: true
+      #uniqueItems: true
       items:
         $ref: '#/components/schemas/InactLayer'
 
@@ -371,12 +437,13 @@ components:
           $ref: '#/components/schemas/NameLayer'
         components:
           type: array
-          uniqueItems: true
+          #uniqueItems: true
           items:
             $ref: '#/components/schemas/InactComponent'
 
     Json:
-      description: Some string in the JSON format.
+      description: |
+        Some string in the JSON format.
       type: string
       minLength: 3
 
@@ -408,6 +475,10 @@ components:
       type: string
       minLength: 2
 
+    NumericId:
+      type: integer
+      default: 0
+
     Player:
       type: object
       required:
@@ -421,18 +492,21 @@ components:
     PlayerNick:
       $ref: '#/components/schemas/Nick'
 
+    Polygon:
+      description: |
+        A cartesian points representation.
+      type: array
+      items:
+        $ref: '#/components/schemas/Xy'
+
     PolygonShape:
       allOf:
         - $ref: '#/components/schemas/Shape'
-        - type: object
-          required:
-            - points
-          properties:
+        - properties:
             points:
-              description: All points normalized to left top corner.
-              type: array
-              items:
-                $ref: '#/components/schemas/Xy'
+              description: |
+                All points normalized to left top corner.
+              $ref: '#/components/schemas/Polygon'
 
     Radius:
       type: number
@@ -440,30 +514,33 @@ components:
       minimum: 0
       default: 0.5
 
+    Rectangle:
+      description: |
+        Rectangle is represented as left top cordinates and size.
+      type: object
+      required:
+        - leftTop
+        - size
+      properties:
+        leftTop:
+          $ref: '#/components/schemas/Xy'
+        size:
+          $ref: '#/components/schemas/Size'
+
     RectangleShape:
       allOf:
         - $ref: '#/components/schemas/Shape'
-        - type: object
-          required:
-            - width
-            - height
-          properties:
-            width:
-              $ref: '#/components/schemas/Width'
-            height:
-              $ref: '#/components/schemas/Height'
+        - properties:
+            size:
+              $ref: '#/components/schemas/Size'
 
     Shape:
       type: object
       required:
-        - typeSchema
+        - type
       properties:
-        typeSchema:
-          type: string
-          enum:
-            - circle
-            - polygon
-            - rectangle
+        type:
+          $ref: '#/components/schemas/TypeShape'
 
     Sight:
       type: object
@@ -482,6 +559,19 @@ components:
         radius:
           $ref: '#/components/schemas/Radius'
 
+    Size:
+      description: |
+        Size is represented as width and height.
+      type: object
+      required:
+        - width
+        - height
+      properties:
+        width:
+          $ref: '#/components/schemas/Width'
+        height:
+          $ref: '#/components/schemas/Height'
+
     SpawnArea:
       type: object
       required:
@@ -494,6 +584,13 @@ components:
           $ref: '#/components/schemas/Xy'
         radius:
           $ref: '#/components/schemas/Radius'
+
+    TypeShape:
+      type: string
+      enum:
+        - circle
+        - polygon
+        - rectangle
 
     Width:
       type: number
@@ -511,6 +608,6 @@ components:
         - y
       properties:
         x:
-          $ref: '#/components/schemas/Coord'
+          $ref: '#/components/schemas/Coord1D'
         y:
-          $ref: '#/components/schemas/Coord'
+          $ref: '#/components/schemas/Coord1D'
