@@ -283,55 +283,24 @@ components:
       required:
         - nameComponent
         - about
+        - serviceId
       properties:
         nameComponent:
           $ref: '#/components/schemas/NameComponent'
         about:
           description: JSON which describe the component.
           $ref: '#/components/schemas/About'
+        serviceId:
+          description: |
+            Id for keep in touch with source.
+            For example, tiled Gid from TiledMap.
+          $ref: '#/components/schemas/NumericId'
 
     Coord1D:
       description: \see Xy
       type: number
       format: float
       default: 0
-
-    Description:
-      type: string
-
-    Gen:
-      type: object
-      required:
-        - name
-        - xy
-        - shape
-        - serviceId
-      properties:
-        name:
-          $ref: '#/components/schemas/NameGen'
-        description:
-          $ref: '#/components/schemas/Description'
-        xy:
-          $ref: '#/components/schemas/Xy'
-        shape:
-          oneOf:
-            - $ref: '#/components/schemas/CircleShape'
-            - $ref: '#/components/schemas/PolygonShape'
-            - $ref: '#/components/schemas/RectangleShape'
-        data:
-          $ref: '#/components/schemas/Data'
-        gens:
-          type: array
-          #uniqueItems: true - We need Array, not Set.
-          items:
-            $ref: '#/components/schemas/Gen'
-        base:
-          $ref: '#/components/schemas/NameGen'
-        serviceId:
-          description: |
-            Id for keep in touch with source.
-            For example, with TiledMap.
-          $ref: '#/components/schemas/NumericId'
 
     DataPair:
       properties:
@@ -347,6 +316,51 @@ components:
       type: array
       items:
         $ref: '#/components/schemas/DataPair'
+
+    Description:
+      type: string
+
+    Gen:
+      type: object
+      required:
+        - isService
+        - name
+        - xy
+        - shape
+        - serviceId
+      properties:
+        isService:
+          description: |
+            This generator serves to serve others and does
+            not show up on the map by itself.
+          type:
+            boolean
+        name:
+          $ref: '#/components/schemas/NameGen'
+        description:
+          $ref: '#/components/schemas/Description'
+        xy:
+          $ref: '#/components/schemas/Xy'
+        shape:
+          oneOf:
+            - $ref: '#/components/schemas/CircleShape'
+            - $ref: '#/components/schemas/PolygonShape'
+            - $ref: '#/components/schemas/RectangleShape'
+            - $ref: '#/components/schemas/TileShape'
+        data:
+          $ref: '#/components/schemas/Data'
+        gens:
+          type: array
+          #uniqueItems: true - We need Array, not Set.
+          items:
+            $ref: '#/components/schemas/Gen'
+        base:
+          $ref: '#/components/schemas/NameGen'
+        serviceId:
+          description: |
+            Id for keep in touch with source.
+            For example, object Id from TiledMap.
+          $ref: '#/components/schemas/NumericId'
 
     GenComponent:
       type: object
@@ -585,12 +599,24 @@ components:
         radius:
           $ref: '#/components/schemas/Radius'
 
+    TileShape:
+      description: |
+        Shape presents as tile.
+        We don't present it as a rectangle, because we want to recognize transparency.
+        TODO Recognize transparency.
+      allOf:
+        - $ref: '#/components/schemas/Shape'
+        - properties:
+            size:
+              $ref: '#/components/schemas/Size'
+
     TypeShape:
       type: string
       enum:
         - circle
         - polygon
         - rectangle
+        - tile
 
     Width:
       type: number
