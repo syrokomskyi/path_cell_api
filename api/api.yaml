@@ -328,6 +328,7 @@ components:
         - xy
         - shape
         - serviceId
+        - serviceType
       properties:
         isService:
           description: |
@@ -361,6 +362,11 @@ components:
             Id for keep in touch with source.
             For example, object Id from TiledMap.
           $ref: '#/components/schemas/NumericId'
+        serviceType:
+          description: |
+            Type for keep in touch with source.
+            For example, object Type from TiledMap.
+          type: string
 
     GenComponent:
       type: object
