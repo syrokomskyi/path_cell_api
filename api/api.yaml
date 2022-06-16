@@ -486,6 +486,8 @@ components:
       $ref: '#/components/schemas/Name'
 
     NameGen:
+      description: |
+        | Always with uppercase first letter.
       $ref: '#/components/schemas/Name'
 
     NameLayer:
@@ -498,6 +500,12 @@ components:
     NumericId:
       type: integer
       default: 0
+
+    PixelShape:
+      description: |
+        Shape presents as pixel. Size always 1 x 1.
+      allOf:
+        - $ref: '#/components/schemas/Shape'
 
     Player:
       type: object
@@ -620,6 +628,7 @@ components:
       type: string
       enum:
         - circle
+        - pixel
         - polygon
         - rectangle
         - tile
