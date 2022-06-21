@@ -304,7 +304,14 @@ components:
 
     DataPair:
       properties:
-        key:
+        spec:
+          example: |
+            1 10%
+            2 50%
+            3 50%
+            backpack
+            hp
+            quantity
           type: string
         value:
           oneOf:
@@ -350,13 +357,10 @@ components:
             - $ref: '#/components/schemas/TileShape'
         data:
           $ref: '#/components/schemas/Data'
-        gens:
-          type: array
-          #uniqueItems: true - We need Array, not Set.
-          items:
-            $ref: '#/components/schemas/Gen'
-        base:
+        baseName:
           $ref: '#/components/schemas/NameGen'
+        baseId:
+          $ref: '#/components/schemas/NumericId'
         serviceId:
           description: |
             Id for keep in touch with source.
