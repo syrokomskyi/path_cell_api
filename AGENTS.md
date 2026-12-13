@@ -1,8 +1,8 @@
-# Managed product: path-cell-api
+# Managed product: path_cell_api
 
 This repository is a Forge managed product. It does not host the authoritative Forge runtime.
 
-Stop and ask the operator to open the business folder. The business root is recorded as `C:\projects\dart-flutter`; run Forge commands from that root with `--product path-cell-api`.
+Stop and ask the operator to open the business folder. The business root is recorded as `C:\projects\dart-flutter`; run Forge commands from that root with `--product path_cell_api`.
 
 Use one session for one coherent product workstream by default. Make multiple atomic commits in that session and integrate when the workstream is complete; open another session for a genuinely separate workstream. The business control plane itself uses direct mode.
 
