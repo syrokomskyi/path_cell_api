@@ -4,7 +4,7 @@ description: Shared API for path_cell.
 homepage: https://noisy.studio
 
 environment:
-  sdk: '>=2.14.0 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   dio: '>=4.0.1 <5.0.0'
